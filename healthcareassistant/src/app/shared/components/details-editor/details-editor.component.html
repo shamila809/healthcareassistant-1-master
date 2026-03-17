@@ -1,0 +1,78 @@
+@if (isOpen) {
+  <div class="modal-overlay">
+    <div class="modal-card custom-scrollbar">
+      <button (click)="onClose()" class="close-btn">✕</button>
+      
+      <h2 class="modal-title">Edit Consultation Details</h2>
+      
+      <div class="info-grid shadow-inner">
+        <div class="input-group">
+          <label>Patient Name</label>
+          <input type="text" [(ngModel)]="patientName" placeholder="John Doe" />
+        </div>
+        <div class="input-group">
+          <label>Age</label>
+          <input type="text" [(ngModel)]="patientAge" placeholder="e.g. 35" />
+        </div>
+        <div class="input-group">
+          <label>Consultation Date</label>
+          <input type="date" [(ngModel)]="consultationDate" />
+        </div>
+        <div class="input-group">
+          <label>Disease Name</label>
+          <input type="text" [(ngModel)]="customDisease" placeholder="e.g. Viral Fever" />
+        </div>
+      </div>
+
+      <div class="medicines-header">
+        <h3 class="medicines-title">Medicines Prescribed</h3>
+        <button (click)="handleAdd()" class="add-btn">
+          + Add Medicine
+        </button>
+      </div>
+      
+      <div class="medicines-list">
+        @for (med of medicines; track $index) {
+          <div class="medicine-item shadow-sm">
+            <button (click)="handleRemove($index)" class="remove-btn">🗑️</button>
+            <div class="medicine-grid">
+              <div class="input-group">
+                <label>Name</label>
+                <input type="text" [(ngModel)]="med.name" placeholder="e.g. Paracetamol" />
+              </div>
+              <div class="input-group">
+                <label>Dosage</label>
+                <input type="text" [(ngModel)]="med.dosage" placeholder="e.g. 500mg" />
+              </div>
+              <div class="input-group">
+                <label>Frequency</label>
+                <input type="text" [(ngModel)]="med.frequency" placeholder="e.g. 1-0-1" />
+              </div>
+              <div class="input-group">
+                <label>Timing</label>
+                <input type="text" [(ngModel)]="med.timing" placeholder="e.g. After food" />
+              </div>
+              <div class="input-group">
+                <label>Duration</label>
+                <input type="text" [(ngModel)]="med.duration" placeholder="e.g. 5 days" />
+              </div>
+            </div>
+          </div>
+        }
+
+        @if (medicines.length === 0) {
+          <p class="empty-medicines">No medicines found. Add one manually.</p>
+        }
+      </div>
+
+      <div class="modal-footer">
+        <div class="action-buttons">
+          <button (click)="onClose()" class="cancel-btn">Cancel</button>
+          <button (click)="handleSave()" [disabled]="saving" class="save-btn shadow-md">
+            {{ saving ? "Saving..." : "Save Details" }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

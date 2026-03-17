@@ -1,0 +1,11 @@
+django
+djangorestframework
+django-cors-headers
+openai-whisper
+torch
+numpy
+spacy
+google-generativeai
+python-dotenv
+static-ffmpeg
+gtts

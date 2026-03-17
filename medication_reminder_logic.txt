@@ -1,0 +1,44 @@
+MEDICATION REMINDER SYSTEM - HOW IT WORKS
+
+The Medication Reminder system in your Healthcare Assistant project operates through two core services: the ReminderService and the ReminderEngineService.
+
+1. FREQUENCY PARSING & GENERATION (ReminderService)
+--------------------------------------------------
+The system automatically translates medical instructions into specific times:
+
+• Pattern Detection:
+  - Supports "X-Y-Z" formats (e.g., 1-0-1).
+  - Morning (1st digit) -> 08:00 AM
+  - Afternoon (2nd digit) -> 02:00 PM
+  - Night (3rd digit) -> 08:00 PM
+  
+• Keyword Recognition:
+  - "Twice daily" -> 08:00 AM & 08:00 PM
+  - "Three times" / "Every 8 hours" -> 08:00 AM, 02:00 PM, 09:00 PM
+  - "Once daily" / "Every morning" -> 08:00 AM
+  - "Every evening" / "At night" -> 08:00 PM
+  - Fallback -> Defaults to 09:00 AM if no pattern is matched.
+
+2. STORAGE & SYNCING
+--------------------
+• Firestore Integration: Generated reminders are stored in the 'reminders' collection in Firebase.
+• Conflict Prevention: The system checks for existing reminders before adding new ones to avoid duplicates for the same medicine and time.
+
+3. REAL-TIME ENGINE (ReminderEngineService)
+-------------------------------------------
+• Background Monitor: The engine runs every 60 seconds (using a 1-minute interval).
+• Time Matching: It compares the current clock time with the scheduled reminder time.
+• Status Check: It only triggers if the medication has not yet been marked as "taken".
+
+4. USER ALERTS & NOTIFICATIONS
+------------------------------
+When it is time to take a medicine, the system performs two actions:
+
+• Browser Notifications: A "🔔 Medication Reminder" popup appears on the screen with the medicine name and dosage.
+• Audio Announcement: The project uses Speech Synthesis (Text-to-Speech) to announce: "Reminder. Please take your medicine [Name] [Dosage] now."
+
+5. UPDATING PROGRESS
+--------------------
+• When the user clicks "Mark as Taken" on the dashboard:
+  - The reminder status is updated to 'true' in Firestore.
+  - A record is added to 'medicine_logs' to track overall adherence (percentage of doses taken).

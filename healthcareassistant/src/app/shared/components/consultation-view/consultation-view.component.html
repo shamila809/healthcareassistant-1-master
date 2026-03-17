@@ -1,0 +1,115 @@
+@if (data) {
+<div class="consultation-view-container">
+  @if (message && message !== 'Success') {
+  <div class="api-message-box warning">
+    <p>{{ message }}</p>
+  </div>
+  }
+
+  <div class="view-header">
+    <div class="pat-info">
+      @if (data.patientName || data.patient_info?.name) {
+      <span class="pat-name">{{ data.patientName || data.patient_info.name }}</span>
+      }
+      @if (data.patient_info?.age) { <span class="pat-age">{{ data.patient_info.age }}y</span> }
+    </div>
+
+    <div class="header-actions">
+      <button (click)="downloadPDF()" class="download-btn">
+        <span>⬇</span> Download PDF
+      </button>
+
+      <button (click)="explainConsultation()" class="explain-btn" [disabled]="isExplaining()">
+        @if (isExplaining()) {
+          <span class="spinner-sm"></span> Explaining...
+        } @else {
+          🔊 Explain Consultation
+        }
+      </button>
+
+      @if (editDetails.observed && userRole !== 'patient') {
+      <button (click)="onEditClick()" class="edit-btn-sm">Edit Clinical Details</button>
+      }
+    </div>
+  </div>
+
+  <div class="grid-layout-compact">
+    <!-- Left: Transcription & Summary -->
+    <div class="col-main">
+      <div class="text-block output-card-premium">
+        <div class="label-row">
+          <label>Consultation Transcription</label>
+        </div>
+        <p class="txt-p text-polish">"{{ data.transcription || 'No speech records found.' }}"</p>
+      </div>
+      @if (data.summary) {
+      <div class="text-block output-card-premium interaction-card">
+        <label>Clinical Insights</label>
+        <div class="txt-p text-polish formatted-content" [innerHTML]="formatMedicalText(data.summary)"></div>
+      </div>
+      }
+      
+      @if (data.careSuggestions || data.additionalNotes) {
+      <div class="text-block output-card-premium care-suggestions-block interaction-card">
+        <label>General Care Suggestions</label>
+        <div class="txt-p care-text text-polish formatted-content" [innerHTML]="formatMedicalText(data.careSuggestions || data.additionalNotes)"></div>
+      </div>
+      }
+    </div>
+
+    <!-- Right: Extracted Data -->
+    <div class="col-side">
+      <div class="mini-card red-m">
+        <label>Diagnostic Findings</label>
+        <div class="mini-pills">
+          @for (d of diseases; track d) { <span>{{ d }}</span> }
+          @empty { <small>Pending Diagnosis</small> }
+        </div>
+      </div>
+      <div class="mini-card blue-m">
+        <label>Probable Etiology</label>
+        <p class="cause-text">{{ cause }}</p>
+      </div>
+      <div class="mini-card orange-m">
+        <label>Key Symptoms</label>
+        <div class="mini-pills">
+          @for (s of symptoms; track s) { <span>{{ s }}</span> }
+          @empty { <small>None recorded</small> }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  @if (medicines.length > 0) {
+  <div class="med-section-detailed output-card-premium">
+    <label>Prescribed Medications</label>
+    <div class="med-table-wrapper">
+      <table class="med-table">
+        <thead>
+          <tr>
+            <th>Medicine</th>
+            <th>Dosage</th>
+            <th>Frequency</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (med of medicines; track med.name) {
+          <tr>
+            <td class="med-name-td"><strong>{{ med.name }}</strong></td>
+            <td>{{ med.dosage }}</td>
+            <td>{{ med.frequency }}</td>
+            <td>{{ med.duration }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  }
+
+
+  <div class="view-footer">
+  </div>
+</div>
+}

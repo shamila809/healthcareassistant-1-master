@@ -1,0 +1,19 @@
+{
+  "diseases": [
+    "viral fever"
+  ],
+  "symptoms": [
+    "fever",
+    "cough"
+  ],
+  "medicines": [
+    {
+      "name": "paracetamol tablet",
+      "dosage": "500mg",
+      "timing": "",
+      "frequency": "",
+      "duration": "",
+      "source": "auto_extracted"
+    }
+  ]
+}

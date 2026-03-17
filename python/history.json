@@ -1,0 +1,282 @@
+[
+  {
+    "id": "7e53e39d-8454-49e9-b592-4b4f76ce8736",
+    "timestamp": "2026-03-11T11:49:25.607980",
+    "result": {
+      "transcription": "Hello, Doctor. I have been having a headache for the past few days. I see. Is the pain sharp or dull? It is a dull pain, mostly on the sides of my head. Do you feel it more in the morning or at night? Mostly in the evening, especially after work. Do you get enough sleep? Not really. I sleep approximately five hours a night. That could be a factor. I suggest you try to rest more. I will prescribe something mild for now. Thank you, Doctor. Hello, Aysha Saheera. What brings you\u2014",
+      "summary": "**Clinical Note**\n\n**Patient Name:** Aysha Saheera\n\n**Symptoms**\n*   Dull headache, mostly on the sides of the head.\n*   The pain usually occurs in the evening, especially after work.\n*   Lack of sleep (approximately five hours per night).\n\n**Duration**\n*   The symptoms have lasted for the past few days.\n\n**Severity**\n*   Described as a dull pain.\n\n**Advice / Medicines**\n*   **Advice:** The doctor suggested that the patient should try to rest more.\n*   **Medicines:** The doctor prescribed a mild medication for the pain.",
+      "extracted_data": {
+        "diseases": [],
+        "symptoms": [
+          "headache",
+          "pain"
+        ],
+        "medicines": [
+          {
+            "name": "Paracetamol",
+            "dosage": "500 mg",
+            "frequency": "1-0-1",
+            "timing": "After food",
+            "duration": "10 days",
+            "notes": "",
+            "source": "manual"
+          },
+          {
+            "name": "Aspirin",
+            "dosage": "500 mg",
+            "frequency": "0-0-1",
+            "timing": "After food",
+            "duration": "5 days",
+            "notes": "",
+            "source": "manual"
+          }
+        ],
+        "custom_disease": "fever"
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 Headache:\n   - Drink water, as dehydration serves as a common trigger.\n   - Rest in a quiet, low-lit environment.\n   - Massage your temples gently.\n\n\ud83d\udc49 Pain:\n   - Apply a warm or cold pack to the affected area.\n   - Rest the affected part of the body.\n   - Maintain good posture.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions.",
+      "patient_info": {
+        "name": "John",
+        "age": "29",
+        "date": "2026-03-11"
+      }
+    }
+  },
+  {
+    "id": "c9058152-64db-4950-82eb-f55285f6bd08",
+    "timestamp": "2026-03-11T13:08:27.782319",
+    "result": {
+      "transcription": "What brings you in today?\nGood morning, doctor. I have been feeling weak and dizzy for the past few days.\nI see. Have you experienced any other symptoms like fever, nausea, or headaches?\nYes, I had a mild fever yesterday, and I feel tired all the time.\nHave you been eating and drinking properly? Sometimes dehydration or a poor diet can cause weakness.\nI have not been eating much because I do not have an appetite. I do drink water, but not a lot.\nThat could be part of the issue. I will check your blood pressure and run some tests to rule out infections or deficiencies.\nThat sounds good. Is there anything I should do in the meantime?\nYes, try to stay hydrated, eat light meals, and take a mild medication for your fever.\nThank you, doctor.",
+      "summary": "\ud83e\udd15 **Symptoms**:\n* Weakness and dizziness\n* Fatigue (feeling tired all the time)\n* Mild fever\n* Loss of appetite\n\n\u23f1\ufe0f **Duration**:\n* General symptoms: Past few days\n* Fever: Specifically noted yesterday\n\n\u26a0\ufe0f **Severity**:\n* Fever described as mild\n\n\ud83d\udc8a **Advice/Medicines**:\n* **Hydration**: Increase water intake/stay hydrated.\n* **Diet**: Eat light meals.\n* **Medication**: Take mild medication for the fever.\n* **Clinical Plan**: Blood pressure check and diagnostic tests to rule out infections or nutrient deficiencies.",
+      "extracted_data": {
+        "diseases": [],
+        "symptoms": [
+          "fever",
+          "nausea"
+        ],
+        "medicines": []
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 Nausea:\n   - Eat small, frequent meals instead of heavy ones.\n   - Drink ginger tea or clear fluids.\n   - Avoid strong smells/odors.\n\n\ud83d\udc49 Fever:\n   - Keep the room well-ventilated and comfortable.\n   - Wear light, breathable clothing.\n   - Drink plenty of water to prevent dehydration.\n   - Rest continuously.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions."
+    }
+  },
+  {
+    "id": "04c05a8f-2798-4464-b9b5-cccd7cb08ebd",
+    "timestamp": "2026-03-12T15:04:14.353534",
+    "result": {
+      "transcription": "Good morning, doctor. I have had a headache for two days. Do you have a fever? No.",
+      "summary": "\ud83e\udd15 **Symptoms**: Headache (no fever reported)\n\u23f1\ufe0f **Duration**: 2 days\n\u26a0\ufe0f **Severity**: Not mentioned\n\ud83d\udc8a **Advice/Medicines**: Not mentioned",
+      "extracted_data": {
+        "diseases": [],
+        "symptoms": [
+          "headache",
+          "fever"
+        ],
+        "medicines": []
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 Fever:\n   - Keep the room well-ventilated and comfortable.\n   - Wear light, breathable clothing.\n   - Drink plenty of water to prevent dehydration.\n   - Rest continuously.\n\n\ud83d\udc49 Headache:\n   - Drink water, as dehydration serves as a common trigger.\n   - Rest in a quiet, low-lit environment.\n   - Massage your temples gently.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions."
+    }
+  },
+  {
+    "id": "96c66bae-5361-41f5-854a-a446b0dd6dad",
+    "timestamp": "2026-03-12T15:06:32.081292",
+    "result": {
+      "transcription": "Good morning. What is the problem? Good morning, doctor. I have a headache. How long have you had it? I have had it for two days. Do you have a fever? No, just a headache. Okay, take this medication after meals. Thank you, doctor. You will be fine soon. Take care. Good morning.",
+      "summary": "\ud83e\udd15 **Symptoms**: Headache (no fever)\n\u23f1\ufe0f **Duration**: Two days\n\u26a0\ufe0f **Severity**: Not mentioned\n\ud83d\udc8a **Advice/Medicines**: Take prescribed medication after meals",
+      "extracted_data": {
+        "diseases": [],
+        "symptoms": [
+          "headache",
+          "fever"
+        ],
+        "medicines": []
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 Fever:\n   - Keep the room well-ventilated and comfortable.\n   - Wear light, breathable clothing.\n   - Drink plenty of water to prevent dehydration.\n   - Rest continuously.\n\n\ud83d\udc49 Headache:\n   - Drink water, as dehydration serves as a common trigger.\n   - Rest in a quiet, low-lit environment.\n   - Massage your temples gently.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions."
+    }
+  },
+  {
+    "id": "6d9a85b4-090b-4d59-962e-28a43e87a979",
+    "timestamp": "2026-03-12T15:09:34.470688",
+    "result": {
+      "transcription": "Good morning. What is the problem? Good morning, Doctor. I have a headache. How long have you had it? For two days. Do you have a fever? No, just a headache. Okay, take this medicine after meals. Thank you, Doctor. You will be fine soon. Take care.",
+      "summary": "\ud83e\udd15 **Symptoms**: Headache (no fever)\n\u23f1\ufe0f **Duration**: 2 days\n\u26a0\ufe0f **Severity**: Not mentioned\n\ud83d\udc8a **Advice/Medicines**: Take prescribed medicine after meals",
+      "extracted_data": {
+        "diseases": [],
+        "symptoms": [
+          "headache",
+          "fever"
+        ],
+        "medicines": []
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 Fever:\n   - Keep the room well-ventilated and comfortable.\n   - Wear light, breathable clothing.\n   - Drink plenty of water to prevent dehydration.\n   - Rest continuously.\n\n\ud83d\udc49 Headache:\n   - Drink water, as dehydration serves as a common trigger.\n   - Rest in a quiet, low-lit environment.\n   - Massage your temples gently.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions."
+    }
+  },
+  {
+    "id": "5c659aa8-7cb4-44ca-a562-2785d3767b26",
+    "timestamp": "2026-03-12T15:18:23.708105",
+    "result": {
+      "transcription": "Yes.",
+      "summary": "\ud83e\udd15 **Symptoms**: None mentioned\n\u23f1\ufe0f **Duration**: Not mentioned\n\u26a0\ufe0f **Severity**: Not mentioned\n\ud83d\udc8a **Advice/Medicines**: None mentioned",
+      "extracted_data": {
+        "diseases": [],
+        "symptoms": [],
+        "medicines": []
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 General Wellness Advice (No specific match found):\n   - Ensure you are getting adequate sleep and rest.\n   - Maintain good hydration by drinking plenty of water.\n   - Eat a balanced diet rich in fruits and vegetables.\n   - Wash hands frequently to maintain hygiene.\n   - Monitor your condition and consult a doctor if symptoms persist.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions."
+    }
+  },
+  {
+    "id": "80d426b4-6bfb-499b-83dd-bf7edf61aded",
+    "timestamp": "2026-03-12T16:15:17.103201",
+    "result": {
+      "transcription": "Hello, what is your name?",
+      "summary": "\ud83e\udd15 **Symptoms**: None reported\n\u23f1\ufe0f **Duration**: Not mentioned\n\u26a0\ufe0f **Severity**: Not mentioned\n\ud83d\udc8a **Advice/Medicines**: None mentioned",
+      "extracted_data": {
+        "diseases": [],
+        "symptoms": [],
+        "medicines": []
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 General Wellness Advice (No specific match found):\n   - Ensure you are getting adequate sleep and rest.\n   - Maintain good hydration by drinking plenty of water.\n   - Eat a balanced diet rich in fruits and vegetables.\n   - Wash hands frequently to maintain hygiene.\n   - Monitor your condition and consult a doctor if symptoms persist.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions."
+    }
+  },
+  {
+    "id": "fb501ee5-aafc-419c-974f-2377ab1bb1dd",
+    "timestamp": "2026-03-12T16:19:13.955700",
+    "result": {
+      "transcription": "I do not know what this is. I do not know what this is. I do not know what this is. The lights there are kindled, patient.",
+      "summary": "\ud83e\udd15 **Symptoms**:\n*   Confusion and disorientation (repeatedly stating lack of recognition of surroundings)\n*   Altered visual perception (\"lights there are kindled\")\n\n\u23f1\ufe0f **Duration**: Not mentioned\n\n\u26a0\ufe0f **Severity**: Not mentioned\n\n\ud83d\udc8a **Advice/Medicines**: Not mentioned",
+      "extracted_data": {
+        "diseases": [],
+        "symptoms": [],
+        "medicines": []
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 General Wellness Advice (No specific match found):\n   - Ensure you are getting adequate sleep and rest.\n   - Maintain good hydration by drinking plenty of water.\n   - Eat a balanced diet rich in fruits and vegetables.\n   - Wash hands frequently to maintain hygiene.\n   - Monitor your condition and consult a doctor if symptoms persist.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions."
+    }
+  },
+  {
+    "id": "00b8d2b1-a5e4-4d45-aea1-18ca0d5fcc46",
+    "timestamp": "2026-03-12T18:20:32.901519",
+    "result": {
+      "transcription": "Hello! I am going to show you how to make a beautiful, simple, and easy Christmas tree. I am going to use pieces of wood to make a tree.",
+      "summary": "The provided transcription does not contain any medical information, as it describes a DIY craft project. Based on the text provided, here is the summary:\n\n\ud83e\udd15 **Symptoms**: None mentioned (The text discusses crafting a Christmas tree from wood).\n\u23f1\ufe0f **Duration**: Not mentioned.\n\u26a0\ufe0f **Severity**: Not applicable.\n\ud83d\udc8a **Advice/Medicines**: None mentioned.",
+      "extracted_data": {
+        "diseases": [],
+        "symptoms": [],
+        "medicines": []
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 General Wellness Advice (No specific match found):\n   - Ensure you are getting adequate sleep and rest.\n   - Maintain good hydration by drinking plenty of water.\n   - Eat a balanced diet rich in fruits and vegetables.\n   - Wash hands frequently to maintain hygiene.\n   - Monitor your condition and consult a doctor if symptoms persist.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions."
+    }
+  },
+  {
+    "id": "b9c78319-7098-436a-8488-704842c88f6e",
+    "timestamp": "2026-03-12T18:39:39.044112",
+    "result": {
+      "transcription": "Hello everyone! Today, I will show you how to make a beautiful and easy-to-make cake with a cake pan. First, cut the cake into 1-centimeter-thick pieces.",
+      "summary": "\ud83e\udd15 **Symptoms**: None (The transcription describes baking instructions rather than medical symptoms)\n\u23f1\ufe0f **Duration**: Not mentioned\n\u26a0\ufe0f **Severity**: Not mentioned\n\ud83d\udc8a **Advice/Medicines**: None mentioned (Instructions relate to cutting a cake)",
+      "extracted_data": {
+        "diseases": [],
+        "symptoms": [],
+        "medicines": []
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 General Wellness Advice (No specific match found):\n   - Ensure you are getting adequate sleep and rest.\n   - Maintain good hydration by drinking plenty of water.\n   - Eat a balanced diet rich in fruits and vegetables.\n   - Wash hands frequently to maintain hygiene.\n   - Monitor your condition and consult a doctor if symptoms persist.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions."
+    }
+  },
+  {
+    "id": "333e1121-ef34-4d6c-9a8f-f6bbc1382b7d",
+    "timestamp": "2026-03-12T20:03:35.701685",
+    "result": {
+      "transcription": "Hello everyone! Today I will show you how to make a very easy and quick and easy to make cake cake cake cake cake cake cake cake cake cake",
+      "summary": "Error generating summary: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash\nPlease retry in 25.175358684s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_requests\"\n  quota_id: \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 20\n}\n, retry_delay {\n  seconds: 25\n}\n]",
+      "extracted_data": {
+        "diseases": [],
+        "symptoms": [],
+        "medicines": []
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 General Wellness Advice (No specific match found):\n   - Ensure you are getting adequate sleep and rest.\n   - Maintain good hydration by drinking plenty of water.\n   - Eat a balanced diet rich in fruits and vegetables.\n   - Wash hands frequently to maintain hygiene.\n   - Monitor your condition and consult a doctor if symptoms persist.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions."
+    }
+  },
+  {
+    "id": "b68c85bd-cbe1-4c0e-a74c-6fd18d1615ce",
+    "timestamp": "2026-03-12T20:29:48.107596",
+    "result": {
+      "transcription": "Hello everyone! Today we will be doing a new video on the new version of the new version of the new version of the new version of the new version of the new version of the",
+      "summary": "Error generating summary: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash\nPlease retry in 12.57351133s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_requests\"\n  quota_id: \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 20\n}\n, retry_delay {\n  seconds: 12\n}\n]",
+      "extracted_data": {
+        "diseases": [],
+        "symptoms": [],
+        "medicines": []
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 General Wellness Advice (No specific match found):\n   - Ensure you are getting adequate sleep and rest.\n   - Maintain good hydration by drinking plenty of water.\n   - Eat a balanced diet rich in fruits and vegetables.\n   - Wash hands frequently to maintain hygiene.\n   - Monitor your condition and consult a doctor if symptoms persist.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions."
+    }
+  },
+  {
+    "id": "eaa492a9-af77-43f4-b1d0-89da8871cbc1",
+    "timestamp": "2026-03-13T04:03:57.868177",
+    "result": {
+      "transcription": "So before we talk about those signs and symptoms, let's talk about what this condition is and why it happens. So polycyteemia or rheumatoes is a hematological condition.",
+      "summary": "Error generating summary: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash\nPlease retry in 2.249324111s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_requests\"\n  quota_id: \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 20\n}\n, retry_delay {\n  seconds: 2\n}\n]",
+      "extracted_data": {
+        "diseases": [],
+        "symptoms": [],
+        "medicines": []
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 General Wellness Advice (No specific match found):\n   - Ensure you are getting adequate sleep and rest.\n   - Maintain good hydration by drinking plenty of water.\n   - Eat a balanced diet rich in fruits and vegetables.\n   - Wash hands frequently to maintain hygiene.\n   - Monitor your condition and consult a doctor if symptoms persist.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions."
+    }
+  },
+  {
+    "id": "104d6ace-1d9a-41d5-87dc-8e3c5294b341",
+    "timestamp": "2026-03-13T04:15:20.701302",
+    "result": {
+      "transcription": "If an issue has to have too much red blood cells or too much hemoglobin, differs depending on the location you're at and the lab that actually measures these numbers. So some of the possible numbers that can be used to actually say that somebody has, probably say, the includes having a hemoglobin greater than 185 grams per liter or a hematocrit, which would be the percentage of red blood cells that make up the blood, if that.",
+      "summary": "Error generating summary: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash\nPlease retry in 39.475306541s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_requests\"\n  quota_id: \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 20\n}\n, retry_delay {\n  seconds: 39\n}\n]",
+      "extracted_data": {
+        "diseases": [],
+        "symptoms": [],
+        "medicines": []
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 General Wellness Advice (No specific match found):\n   - Ensure you are getting adequate sleep and rest.\n   - Maintain good hydration by drinking plenty of water.\n   - Eat a balanced diet rich in fruits and vegetables.\n   - Wash hands frequently to maintain hygiene.\n   - Monitor your condition and consult a doctor if symptoms persist.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions."
+    }
+  },
+  {
+    "id": "a3e13429-205f-4fbf-858d-146a4a8e1d04",
+    "timestamp": "2026-03-13T04:21:38.558897",
+    "result": {
+      "transcription": "The physiology behind white of her.",
+      "summary": "Error generating summary: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash\nPlease retry in 21.521104555s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_requests\"\n  quota_id: \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 20\n}\n, retry_delay {\n  seconds: 21\n}\n]",
+      "extracted_data": {
+        "diseases": [],
+        "symptoms": [],
+        "medicines": []
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 General Wellness Advice (No specific match found):\n   - Ensure you are getting adequate sleep and rest.\n   - Maintain good hydration by drinking plenty of water.\n   - Eat a balanced diet rich in fruits and vegetables.\n   - Wash hands frequently to maintain hygiene.\n   - Monitor your condition and consult a doctor if symptoms persist.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions."
+    }
+  },
+  {
+    "id": "43055b34-65a9-4f35-b08c-bc57f1da2c23",
+    "timestamp": "2026-03-13T04:21:57.039591",
+    "result": {
+      "transcription": "of deficiency. And the vital impact of deficiency itself is going to cause a matter.",
+      "summary": "Error generating summary: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash\nPlease retry in 3.063698946s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_requests\"\n  quota_id: \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 20\n}\n, retry_delay {\n  seconds: 3\n}\n]",
+      "extracted_data": {
+        "diseases": [],
+        "symptoms": [],
+        "medicines": []
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 General Wellness Advice (No specific match found):\n   - Ensure you are getting adequate sleep and rest.\n   - Maintain good hydration by drinking plenty of water.\n   - Eat a balanced diet rich in fruits and vegetables.\n   - Wash hands frequently to maintain hygiene.\n   - Monitor your condition and consult a doctor if symptoms persist.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions."
+    }
+  },
+  {
+    "id": "7fd785b4-bff5-49b0-b4fa-12da23825d06",
+    "timestamp": "2026-03-13T04:23:17.109914",
+    "result": {
+      "transcription": "The system is on Pernicious Anemia. In the system we're going to talk about what this condition is, why it happens and the path of physiology behind why it occurs. We also talk about the signs and symptoms, how it's diagnosed and how it's treated.",
+      "summary": "Error generating summary: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash\nPlease retry in 42.980419915s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_requests\"\n  quota_id: \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 20\n}\n, retry_delay {\n  seconds: 42\n}\n]",
+      "extracted_data": {
+        "diseases": [
+          "anemia"
+        ],
+        "symptoms": [],
+        "medicines": []
+      },
+      "care_suggestions": "General Care Suggestions:\n==============================\n\n\ud83d\udc49 Anemia:\n   - Include iron-rich foods in your daily meals.\n   - Ensure a balanced diet with adequate nutrients.\n   - Avoid skipping meals.\n   - Take adequate rest if feeling tired.\n\n----------------------------------------\nDisclaimer:\nThese are general care suggestions and do not replace medical advice.\nAlways follow your doctor\u2019s instructions."
+    }
+  }
+]

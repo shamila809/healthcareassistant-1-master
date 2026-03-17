@@ -1,0 +1,63 @@
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# Compiled output
+healthcareassistant/dist
+healthcareassistant/tmp
+healthcareassistant/out-tsc
+healthcareassistant/bazel-out
+
+# Node
+healthcareassistant/node_modules
+healthcareassistant/npm-debug.log
+healthcareassistant/yarn-error.log
+
+# IDEs and editors
+healthcareassistant/.idea/
+healthcareassistant/.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+.history/*
+# Miscellaneous
+healthcareassistant/.angular/cache
+healthcareassistant/.sass-cache/
+healthcareassistant/connect.lock
+healthcareassistant/coverage
+healthcareassistant/libpeerconnection.log
+testem.log
+/typings
+__screenshots__/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Firebase
+.firebase
+*-debug.log
+.runtimeconfig.json
+python/venv
+python/.venv
+python/.env
+python/__pycache__
+# healthcareassistant
+
+healthcareassistant/src/enviornment/enviornment.prod.ts
+healthcareassistant/src/enviornment/enviornment.ts
+healthcareassistant/node_modules
+healthcareassistant/.gemini
+healthcareassistant/.angular
+healthcareassistant/.vscode
+healthcareassistant/.angular
+healthcareassistant/.env
+healthcareassistant/.editorconfig

@@ -1,0 +1,72 @@
+@if (isOpen && data) {
+  <div class="modal-overlay">
+    <div class="modal-card custom-scrollbar">
+      <button (click)="onClose()" class="close-btn">✕</button>
+
+      <h2 class="modal-title">
+        <span class="title-icon">📊</span> Extracted Medical Data
+      </h2>
+
+      <div class="grid-container mb-8">
+        <div class="data-box red-box">
+          <h3 class="box-title red-title">Diseases</h3>
+          @if (diseases.length > 0) {
+            <ul class="data-list red-list">
+              @for (d of diseases; track d) {
+                <li>{{ d }}</li>
+              }
+            </ul>
+          } @else {
+            <span class="empty-text red-empty">None logged</span>
+          }
+        </div>
+
+        <div class="data-box orange-box">
+          <h3 class="box-title orange-title">Symptoms</h3>
+          @if (symptoms.length > 0) {
+            <ul class="data-list orange-list">
+              @for (s of symptoms; track s) {
+                <li>{{ s }}</li>
+              }
+            </ul>
+          } @else {
+            <span class="empty-text orange-empty">None logged</span>
+          }
+        </div>
+      </div>
+
+      <h3 class="table-section-title">Medicines Prescribed</h3>
+      
+      <div class="table-container shadow-sm mb-6">
+        <table class="data-table">
+          <thead class="table-head">
+            <tr>
+              <th>Name</th>
+              <th>Dosage</th>
+              <th>Frequency</th>
+              <th>Timing</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody class="table-body">
+            @if (medicines.length > 0) {
+              @for (med of medicines; track med.name) {
+                <tr class="table-row">
+                  <td class="font-medium text-gray-900">{{ med.name }}</td>
+                  <td>{{ med.dosage || '-' }}</td>
+                  <td>{{ med.frequency || '-' }}</td>
+                  <td>{{ med.timing || '-' }}</td>
+                  <td>{{ med.duration || '-' }}</td>
+                </tr>
+              }
+            } @else {
+              <tr>
+                <td colspan="5" class="empty-cell">No medicines extracted or entered.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+}

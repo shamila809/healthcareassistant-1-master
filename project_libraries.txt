@@ -1,0 +1,50 @@
+===========================================================
+    HEALTHCARE ASSISTANT - TECHNOLOGY STACK & LIBRARIES
+===========================================================
+
+1. FRONTEND LIBRARIES (ANGULAR PROJECT)
+-----------------------------------------------------------
+* Core Framework: 
+  - @angular/core, @angular/common, @angular/router (Version 21)
+* UI & Animations:
+  - @angular/material: Premium UI components and styling.
+  - @angular/animations: Smooth dashboard transitions and list effects.
+  - @angular/cdk: Advanced layout and accessibility utilities.
+* Data & Reactivity:
+  - rxjs: Observable-based event handling and data streams.
+* Firebase Integration:
+  - firebase: Core SDK for Firestore and Auth.
+  - @angular/fire: Angular-specific wrappers for real-time Firebase sync.
+
+2. BACKEND LIBRARIES (PYTHON/DJANGO PROJECT)
+-----------------------------------------------------------
+* Framework & API:
+  - django: Main web framework.
+  - djangorestframework: Used to build the REST API endpoints.
+  - django-cors-headers: Configures secure communication with the Angular frontend.
+* AI & Voice Processing:
+  - openai-whisper: High-accuracy speech-to-text transcription.
+  - torch (PyTorch): Neural network engine required by Whisper.
+  - google-generativeai: Integration with Gemini 2.5 Flash for medical extraction.
+  - gtts (Google Text-to-Speech): Generates audio files for consultation explanations.
+* Audio Handling:
+  - static-ffmpeg: Essential for processing a variety of audio formats.
+* NLP & Utilities:
+  - spacy: Advanced Natural Language Processing for medical text analysis.
+  - numpy: Efficient array processing for AI model inputs.
+  - python-dotenv: Secure configuration management (API keys).
+
+3. INTEGRATION MECHANISMS
+-----------------------------------------------------------
+* Real-time Sync (Angular <-> Firebase):
+  - Uses Firestore for persistent storage of medical records, appointments, and reminders.
+  - Uses RxJS Observables to push updates to the UI instantly.
+* HTTP/REST (Angular <-> Django):
+  - The frontend uses Angular HttpClient to send audio blobs and text to the Python API.
+  - The Django backend returns structured JSON and Audio URLs.
+* Media Storage:
+  - Django serves audio files from the '/media/' directory.
+  - Angular uses native HTMLAudio elements to play these URLs.
+* Native Web APIs:
+  - SpeechSynthesisUtterance (Browser TTS) is used for foreground medication alerts.
+  - Notification API is used for browser-level popup reminders.

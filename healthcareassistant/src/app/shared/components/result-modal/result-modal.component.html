@@ -1,0 +1,24 @@
+@if (isOpen) {
+<div class="modal-overlay">
+  <div class="modal-card result-modal custom-scrollbar">
+    <button (click)="onClose()" class="close-btn">✕</button>
+
+    @if (loading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <h2>Processing Audio...</h2>
+      <p>Our AI is transcribing and extracting medical data.</p>
+    </div>
+    } @else if (data) {
+    <h2 class="modal-title">Consultation Results</h2>
+    <app-consultation-view [item]="data" [message]="message" [userRole]="userRole" (editDetails)="onEditDetails($event)"
+      (viewTable)="onViewTable($event)">
+    </app-consultation-view>
+    } @else {
+    <div class="error-state">
+      Error loading data.
+    </div>
+    }
+  </div>
+</div>
+}

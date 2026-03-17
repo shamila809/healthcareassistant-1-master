@@ -1,0 +1,69 @@
+<div class="content-header">
+  <div class="welcome-text">
+    <h1>{{ currentUserRole() === 'doctor' ? 'Consulting History' : 'Health History' }}</h1>
+    <p class="subtitle">{{ history().length }} records found</p>
+  </div>
+
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text"
+      [placeholder]="currentUserRole() === 'doctor' ? 'Search by patient name...' : 'Search by doctor or date...'"
+      (input)="onSearch($event)">
+  </div>
+</div>
+
+<div class="history-list">
+  @for (item of filteredHistory(); track item.id) {
+  <div class="history-card-compact glass" (click)="viewConsultation(item)">
+    <div class="hc-header">
+      <div class="hc-time-info">
+        <span class="hc-date">{{ formatDate(item.date) }}</span>
+        <h3 class="hc-title">
+          {{ currentUserRole() === 'doctor' ? item.patientName : 'Dr. ' + (item.doctorName || 'Unknown') }}
+        </h3>
+      </div>
+      <button class="hc-delete-btn" (click)="item.id && deleteRecord(item.id); $event.stopPropagation()"
+        title="Delete record">
+        <span class="trash-icon">🗑️</span>
+      </button>
+    </div>
+
+    <div class="hc-content">
+      <div class="hc-diagnosis-badge">{{ item.diagnosis || 'General Consultation' }}</div>
+
+      @if (item.prescription && item.prescription.length > 0) {
+      <div class="hc-meds-preview">
+        @for (med of item.prescription | slice:0:3; track med.name) {
+        <span class="hc-med-pill">{{ med.name }}</span>
+        }
+        @if (item.prescription.length > 3) {
+        <span class="hc-med-more">+{{ item.prescription.length - 3 }}</span>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="hc-footer">
+      <span class="hc-view-more">View full record →</span>
+    </div>
+  </div>
+  } @empty {
+  <div class="empty-state-neat glass">
+    <span class="empty-icon">📅</span>
+    <h3>No records found</h3>
+    <p>Try adjusting your search or check back later.</p>
+  </div>
+  }
+</div>
+
+<!-- Modals -->
+<app-result-modal [isOpen]="viewModalOpen" [data]="selectedRecord" [userRole]="currentUserRole()" (close)="viewModalOpen = false"
+  (editDetails)="openEditor($event)" (viewTable)="openTable($event)">
+</app-result-modal>
+
+<app-extracted-data-modal [isOpen]="tableOpen" [data]="tableData" (close)="tableOpen = false">
+</app-extracted-data-modal>
+
+<app-details-editor [isOpen]="editorOpen" [initialData]="editingItem" [consultationId]="editingItem?.id"
+  (close)="editorOpen = false" (saved)="handleDetailsSaved($event)">
+</app-details-editor>

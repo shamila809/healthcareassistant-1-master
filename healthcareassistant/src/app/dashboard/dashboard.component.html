@@ -1,0 +1,25 @@
+<!-- Dashboard Content -->
+<div class="dashboard-viewport">
+  @if (userRole() === 'doctor') {
+  <app-doctor-dashboard-v2 (consultationResult)="openConsultationResults($event)"></app-doctor-dashboard-v2>
+  } @else if (userRole() === 'patient') {
+  <app-patient-dashboard (viewResults)="openConsultationResults($event)"></app-patient-dashboard>
+  } @else {
+  <div class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading your dashboard...</p>
+  </div>
+  }
+</div>
+
+<!-- Modals -->
+<app-result-modal [isOpen]="modalOpen" [data]="resultData" [userRole]="userRole()" (close)="modalOpen = false"
+  (editDetails)="openEditor($event)" (viewTable)="openTable($event)">
+</app-result-modal>
+
+<app-extracted-data-modal [isOpen]="tableOpen" [data]="tableData" (close)="tableOpen = false">
+</app-extracted-data-modal>
+
+<app-details-editor [isOpen]="editorOpen" [initialData]="editingItem" [consultationId]="editingItem?.id"
+  (close)="editorOpen = false" (saved)="handleDetailsSaved($event)">
+</app-details-editor>

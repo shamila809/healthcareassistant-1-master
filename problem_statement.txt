@@ -1,0 +1,41 @@
+===========================================================
+    HEALTHCARE ASSISTANT - PROBLEM STATEMENT
+===========================================================
+
+1. OVERVIEW OF THE PROBLEM
+-----------------------------------------------------------
+The modern healthcare system faces two critical challenges that impact both medical professionals and patients:
+
+A. CLERICAL BURDEN ON DOCTORS:
+Medical practitioners spend a disproportionate amount of their time on manual administrative tasks, specifically clinical documentation. Writing down symptoms, diagnoses, and prescriptions after every patient interaction leads to:
+- Physician burnout.
+- Reduced time for actual patient care.
+- Risk of manual entry errors or omissions in medical records.
+
+B. PATIENT ADHERENCE AND UNDERSTANDING:
+Post-consultation care is often where the treatment cycle breaks down. Patients frequently:
+- Forget complex medication schedules.
+- Misunderstand or forget the doctor's verbal instructions.
+- Struggle to interpret technical clinical summaries written for other medical professionals.
+- Lack a simple way to track their own health history and adherence.
+
+2. THE SYSTEM'S OBJECTIVE
+-----------------------------------------------------------
+The "Healthcare Assistant" project aims to bridge the gap between doctor-patient communication and digital record-keeping through AI-driven automation.
+
+A. FOR DOCTORS:
+To eliminate manual documentation by using voice-to-text and LLM-based extraction. The system "listens" to the consultation and automatically populates structured records, allowing the doctor to focus entirely on the patient.
+
+B. FOR PATIENTS:
+To provide a proactive health hub that translates clinical data into actionable reminders and spoken explanations. By automating medication alerts and providing AI-generated simplified summaries, the project increases treatment adherence and health literacy.
+
+3. KEY CHALLENGES ADDRESSED
+-----------------------------------------------------------
+* Accuracy in Medical Transcription: Solving the "Whisper hallucination" or spelling error problem in medical terms using Gemini refinement.
+* Data Fragmentation: Consolidating history, appointments, and prescriptions into a single, real-time synchronized platform.
+* The "Un-Sanitized" Voice: Cleaning raw data into natural, human-readable audio and text follow-ups.
+* Role-Specific Needs: Creating distinct interfaces that serve the high-speed needs of a doctor and the simplicity required by a patient.
+
+4. CONCLUSION
+-----------------------------------------------------------
+By integrating multi-agent AI (Transcription, Extraction, Summary, and Knowledge agents), this project transforms a standard medical checkup into a smart, data-driven cycle of care that starts in the clinic and continues reliably in the patient's home.

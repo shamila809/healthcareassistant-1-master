@@ -1,0 +1,103 @@
+===========================================================
+    HEALTHCARE ASSISTANT - COMPREHENSIVE PROJECT GUIDE
+===========================================================
+
+1. OVERALL APP WORKING (STEP-BY-STEP)
+-----------------------------------------------------------
+Step 1: Patient Login & Appointment Booking
+   - Patients log in and view their personal dashboard.
+   - Patients can browse available doctors and book an appointment.
+   - Data is stored in Firestore 'appointments' collection.
+
+Step 2: Doctor Consultation (Audio Recording)
+   - Doctor selects a patient from the queue.
+   - During the checkup, the doctor records the conversation (via Mic) using the Recording Service.
+   - The audio blob is sent to the Backend (Django).
+
+Step 3: AI Processing Pipeline (The Brain)
+   - Backend receives audio -> Sends to Whisper (Transcription).
+   - Gemini Refinement cleans the text and fixes medical terms.
+   - Extraction Agent identifies symptoms, diagnosis, and medicines.
+   - Summary Agent creates a clinical brief.
+   - Knowledge Agent queries local datasets for historical context.
+
+Step 4: Review and Save
+   - The doctor reviews the AI-extracted data in a modal for accuracy.
+   - Once finalized, the clinical record is saved to Firestore.
+   - Medication reminders are automatically generated for the patient.
+
+Step 5: Patient Adherence & Care
+   - Patient receives real-time notifications for medicines.
+   - Patient can listen to the AI explanation of their consultation.
+   - Patient follows the "General Care Suggestions" provided by the AI.
+
+2. AI AGENTS (THE BACKEND INTELLIGENCE)
+-----------------------------------------------------------
+* Transcription Agent (Whisper):
+  - Converts voice data into raw text. Optimized for medical terminology handling.
+
+* Post-Whisper Accuracy Pipeline (Gemini):
+  - Normalizes the raw text. It translates non-English speech, fixes grammar, and ensures proper names (like patients/colleges) are spelled correctly.
+
+* Medical Extractor Agent:
+  - Parses the conversation to find specific fields: Symptoms, Diseases, Causes, and Prescription (Medicine names, dosages, frequencies).
+
+* Summary Agent:
+  - Distills a long conversation into a concise clinical summary for quick reference by doctors later.
+
+* Care Suggestion Service:
+  - Analyzes the diagnosis and provides natural health advice (e.g., "Drink fluids", "Avoid cold items").
+
+* Knowledge Agent:
+  - Uses a local dataset (medical data.csv) to find past similar cases. It provides this "memory" to the LLM to make the extraction more grounded and accurate.
+
+3. DOCTOR VIEW (CLINICAL DASHBOARD)
+-----------------------------------------------------------
+* Dashboard Stats:
+  - Displays unique patient counts ("Consulted Today").
+  - Shows pending appointment requests.
+
+* Consultation Interface:
+  - Record/Stop audio controls.
+  - Review Modal: An editable table where doctors can adjust AI results before saving.
+
+* Patient Directory:
+  - Access to all registered patients to view their previous medical history.
+
+4. PATIENT VIEW (PERSONAL HEALTH HUB)
+-----------------------------------------------------------
+* SMART Medication Reminders:
+  - Displays "Mark as Taken" buttons.
+  - Features real-time Browser Notifications and Clean Text-to-Speech (TTS) voice alerts.
+  - Tracks adherence (e.g., "90% Adherence for Paracetamol").
+
+* Healthcare History:
+  - Timeline of all past consultations.
+  - Features a "General Care Suggestions" block for every visit.
+  - Features "Explain Consultation" 🔊 - Generates a spoken explanation for the patient.
+
+* Finding Doctors:
+  - A directory of specialists available for booking.
+
+5. STORAGE & DATABASE (THE BACKBONE)
+-----------------------------------------------------------
+* Google Firestore (NoSQL Database):
+  - 'users': Stores doctor/patient profiles and roles.
+  - 'appointments': Tracks schedules and booking statuses.
+  - 'medical_records': The core clinical data (symptoms, diagnosis, prescription).
+  - 'reminders': Real-time medication schedules.
+  - 'medicine_logs': Audit trail of when patients took their meds.
+
+* Firebase Storage:
+  - Stores binary audio files for transcription processing and generated TTS mp3s.
+
+* Local Knowledge Base:
+  - 'medical data.csv': A CSV file acting as a secondary source of medical truth for the Knowledge Agent.
+
+6. TECH STACK SUMMARY
+-----------------------------------------------------------
+- Frontend: Angular (TypeScript), Tailwind CSS / Vanilla CSS.
+- Backend: Python (Django REST Framework).
+- AI Models: Gemini 2.0 Flash (Logic/Extraction), OpenAI Whisper (Voice).
+- Interaction: WebSocket/Intervals for real-time reminders.
+- Voice Out: gTTS (Google Text-to-Speech) with Markdown Sanitization.

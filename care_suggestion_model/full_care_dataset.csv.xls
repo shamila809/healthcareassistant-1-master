@@ -1,0 +1,135 @@
+type,condition,suggestion
+disease,viral fever,Take adequate rest to help your body recover.
+disease,viral fever,"Drink plenty of fluids (water, soups, juices) to stay hydrated."
+disease,viral fever,Monitor your body temperature daily.
+disease,viral fever,Use a cool damp cloth on the forehead to comfort fever symptoms.
+disease,viral fever,Avoid strenuous physical activity until fully recovered.
+disease,typhoid,Drink boiled or bottled water only.
+disease,typhoid,"Eat home-cooked, easy-to-digest meals."
+disease,typhoid,Avoid raw fruits and vegetables that cannot be peeled.
+disease,typhoid,Wash hands frequently with soap and water.
+disease,typhoid,Complete the full course of rest as advised.
+disease,migraine,"Rest in a dark, quiet room."
+disease,migraine,Apply a cold or warm compress to your head or neck.
+disease,migraine,Stay hydrated.
+disease,migraine,Avoid known triggers like bright lights or loud noises.
+disease,migraine,Practice relaxation techniques like deep breathing.
+disease,common cold,Stay hydrated with warm water or herbal teas.
+disease,common cold,Rest as much as possible.
+disease,common cold,Use steam inhalation to relieve congestion.
+disease,common cold,Gargle with warm salt water for sore throat relief.
+disease,diabetes,Monitor blood sugar levels regularly.
+disease,diabetes,Follow a balanced diet low in sugar and refined carbs.
+disease,diabetes,Ensure regular physical activity as advised.
+disease,diabetes,Keep feet clean and dry; check for any cuts or sores.
+disease,hypertension,Limit salt intake in your diet.
+disease,hypertension,"Engage in regular, moderate physical exercise."
+disease,hypertension,Manage stress through relaxation or hobbies.
+disease,hypertension,Avoid tobacco and limit alcohol consumption.
+disease,asthma,"Avoid known triggers such as dust, smoke, or cold air."
+disease,asthma,Keep the living environment clean and dust-free.
+disease,asthma,Practice breathing exercises as advised.
+disease,asthma,Ensure adequate rest and avoid overexertion.
+disease,gastritis,"Eat small, frequent meals instead of large ones."
+disease,gastritis,"Avoid spicy, oily, or acidic foods."
+disease,gastritis,Do not lie down immediately after eating.
+disease,gastritis,Manage stress through relaxation techniques.
+disease,urinary tract infection,Drink plenty of water to stay well hydrated.
+disease,urinary tract infection,Maintain proper personal hygiene.
+disease,urinary tract infection,Avoid holding urine for long periods.
+disease,urinary tract infection,"Wear loose, breathable clothing."
+disease,anemia,Include iron-rich foods in your daily meals.
+disease,anemia,Ensure a balanced diet with adequate nutrients.
+disease,anemia,Avoid skipping meals.
+disease,anemia,Take adequate rest if feeling tired.
+disease,arthritis,Engage in gentle joint-friendly exercises.
+disease,arthritis,Maintain a healthy body weight.
+disease,arthritis,Apply warm compresses to stiff joints.
+disease,arthritis,Avoid prolonged strain on affected joints.
+disease,allergic rhinitis,Avoid known allergens like dust or pollen.
+disease,allergic rhinitis,Keep windows closed during high pollen seasons.
+disease,allergic rhinitis,Maintain cleanliness of bedding and surroundings.
+disease,allergic rhinitis,Rinse nose gently with clean water if needed.
+symptom,fever,Keep the room well-ventilated and comfortable.
+symptom,fever,"Wear light, breathable clothing."
+symptom,fever,Drink plenty of water to prevent dehydration.
+symptom,fever,Rest continuously.
+symptom,cough,Drink warm water or herbal tea with honey.
+symptom,cough,Use steam inhalation to loosen mucus.
+symptom,cough,Elevate your head while sleeping to ease breathing.
+symptom,cough,Avoid cold or sugary drinks that might irritate the throat.
+symptom,headache,"Drink water, as dehydration serves as a common trigger."
+symptom,headache,"Rest in a quiet, low-lit environment."
+symptom,headache,Massage your temples gently.
+symptom,sore throat,Gargle with warm salt water 2-3 times a day.
+symptom,sore throat,Drink warm liquids like soups or herbal teas.
+symptom,sore throat,Avoid spicy or acidic foods.
+symptom,pain,Apply a warm or cold pack to the affected area.
+symptom,pain,Rest the affected part of the body.
+symptom,pain,Maintain good posture.
+symptom,fatigue,Prioritize sleep and stick to a regular schedule.
+symptom,fatigue,"Eat balanced, energy-rich meals."
+symptom,fatigue,Stay hydrated throughout the day.
+symptom,nausea,"Eat small, frequent meals instead of heavy ones."
+symptom,nausea,Drink ginger tea or clear fluids.
+symptom,nausea,Avoid strong smells or odors.
+symptom,dizziness,Sit or lie down immediately if you feel dizzy.
+symptom,dizziness,Move slowly when changing positions.
+symptom,dizziness,Drink water.
+symptom,shortness of breath,Sit upright and try to stay calm.
+symptom,shortness of breath,Ensure good airflow in the room.
+symptom,shortness of breath,Avoid strenuous activities.
+symptom,shortness of breath,"Practice slow, deep breathing."
+symptom,chest discomfort,Rest and avoid physical exertion.
+symptom,chest discomfort,"Sit in a comfortable, upright position."
+symptom,chest discomfort,Try to remain calm and relaxed.
+symptom,vomiting,Take small sips of clear fluids.
+symptom,vomiting,Avoid solid foods until feeling better.
+symptom,vomiting,Rest and avoid strong smells.
+symptom,diarrhea,Drink plenty of clean fluids to prevent dehydration.
+symptom,diarrhea,"Eat light, easy-to-digest foods."
+symptom,diarrhea,Maintain good hand hygiene.
+symptom,loss of appetite,Eat small meals at regular intervals.
+symptom,loss of appetite,"Choose nutritious, easy-to-eat foods."
+symptom,loss of appetite,Drink fluids between meals.
+symptom,sleep disturbance,Maintain a regular sleep schedule.
+symptom,sleep disturbance,Avoid screens before bedtime.
+symptom,sleep disturbance,Create a calm and comfortable sleep environment.
+symptom,constipation,Increase fiber intake through fruits and vegetables.
+symptom,constipation,Drink adequate water throughout the day.
+symptom,constipation,Engage in light physical activity.
+symptom,muscle cramps,Stretch the affected muscle gently.
+symptom,muscle cramps,Stay hydrated.
+symptom,muscle cramps,Avoid sudden or intense physical exertion.
+symptom,period pain,Apply a warm heating pad or hot water bottle to the lower abdomen.
+symptom,period pain,Practice gentle stretching or light physical activity if comfortable.
+symptom,period pain,Drink warm fluids and stay well hydrated.
+symptom,itching,Avoid scratching the affected area
+symptom,itching,Keep the skin clean and dry
+symptom,itching,Apply a cool compress to relieve irritation
+symptom,itching,Use mild unscented soaps and skincare products
+symptom,stiff neck,Apply a warm compress to the neck muscles
+symptom,stiff neck,Perform gentle neck stretching exercises
+symptom,stiff neck,Maintain good posture while sitting or working
+symptom,stiff neck,Rest the neck and avoid sudden movements
+symptom,body pain,Take adequate rest
+symptom,body pain,Apply a warm compress to painful areas
+symptom,body pain,Stay hydrated throughout the day
+symptom,body pain,Perform light stretching if comfortable
+symptom,conjunctivitis,Avoid touching or rubbing the eyes
+symptom,conjunctivitis,Wash hands frequently to prevent spreading infection
+symptom,conjunctivitis,Use clean tissues or towels
+symptom,conjunctivitis,Avoid sharing personal items like towels
+symptom,allergic reactions,Avoid known allergens such as dust or pollen
+symptom,allergic reactions,Keep living spaces clean and dust free
+symptom,allergic reactions,Wear protective masks when exposed to triggers
+symptom,allergic reactions,Stay hydrated and rest
+symptom,tooth pain,Rinse mouth with warm salt water
+symptom,tooth pain,Avoid extremely hot or cold foods
+symptom,tooth pain,Maintain proper oral hygiene
+symptom,tooth pain,Avoid chewing on the painful side
+generic,health,Ensure you are getting adequate sleep and rest.
+generic,health,Maintain good hydration by drinking plenty of water.
+generic,health,Eat a balanced diet rich in fruits and vegetables.
+generic,health,Wash hands frequently to maintain hygiene.
+generic,health,Monitor your condition and consult a doctor if symptoms persist.
