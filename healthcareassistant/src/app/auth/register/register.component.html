@@ -73,8 +73,8 @@
         <label>Password</label>
         <input type="password" formControlName="password" placeholder="••••••••"
           [class.invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" />
-        @if (registerForm.get('password')?.errors?.['minlength'] && registerForm.get('password')?.touched) {
-        <p class="error-text">Password must be at least 6 characters.</p>
+        @if (registerForm.get('password')?.errors?.['pattern'] && registerForm.get('password')?.touched) {
+        <p class="error-text">Password must be 6-12 characters long and include an uppercase letter, lowercase letter, number, and special character.</p>
         }
       </div>
 

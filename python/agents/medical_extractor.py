@@ -76,7 +76,7 @@ def extract_medical_info(text):
         data = json.loads(json_text)
         return data
     except Exception as e:
-        print(f"❌ Gemini Extraction Error: {e}")
+        print(f"Gemini Extraction Error: {e}")
         # Fallback to empty structure matching the new schema
         return {
             "diseases": [], 
@@ -101,26 +101,26 @@ def main():
     if len(sys.argv) > 1:
         input_file = sys.argv[1]
 
-    print(f"📄 Reading from: {input_file}")
+    print(f"Reading from: {input_file}")
     
     try:
         with open(input_file, "r", encoding="utf-8") as f:
             text = f.read()
     except FileNotFoundError:
-        print(f"❌ File not found: {input_file}")
+        print(f"File not found: {input_file}")
         sys.exit(1)
 
     print("🧩 Extracting medical info...")
     info = extract_medical_info(text)
     
     output_json = json.dumps(info, indent=2)
-    print("\n✅ Extraction Complete:")
+    print("\nExtraction Complete:")
     print(output_json)
     
     # Save to file
     with open(output_file, "w", encoding="utf-8") as f:
         f.write(output_json)
-    print(f"\n💾 Saved to '{output_file}'")
+    print(f"\nSaved to '{output_file}'")
 
 if __name__ == "__main__":
     main()

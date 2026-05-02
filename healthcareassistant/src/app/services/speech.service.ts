@@ -69,9 +69,10 @@ export class SpeechService implements OnDestroy {
   private cleanText(text: string): string {
     if (!text) return '';
     return text
-      .replace(/(\*\*|__)/g, '') // Markdown bold/italic
+      .replace(/<[^>]+>/g, ' ') // Remove HTML tags
+      .replace(/(\*\*|__|\*|_)/g, ' ') // Markdown bold/italic/underscore
       .replace(/^\s*[-*]\s+/gm, '. ') // Bullets to periods
-      .replace(/[^\w\s.,]/g, ' ') // Only alphanumeric, space, period, comma
+      .replace(/[^a-zA-Z0-9\s.,']/g, ' ') // Only letters, numbers, space, period, comma, apostrophe
       .replace(/\s+/g, ' ') // Normalize spaces
       .trim();
   }

@@ -37,7 +37,10 @@ export class LoginComponent {
       const role = await this.authService.getUserRole(credentials.user.uid);
       console.log('User role:', role);
 
-      this.router.navigate(['/dashboard']);
+      const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{6,12}$/;
+      const isWeakPassword = !strongPasswordRegex.test(password!);
+
+      this.router.navigate(['/dashboard'], { state: { weakPasswordWarning: isWeakPassword } });
     } catch (error: any) {
       this.errorMessage = error.message || 'Login failed. Please try again.';
     } finally {

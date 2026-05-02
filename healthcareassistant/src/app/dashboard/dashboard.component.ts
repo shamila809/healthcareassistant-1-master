@@ -11,6 +11,7 @@ import { DetailsEditorComponent } from '../shared/components/details-editor/deta
 import { ExtractedDataModalComponent } from '../shared/components/extracted-data-modal/extracted-data-modal.component';
 import { PatientDashboardComponent } from './patient-dashboard/patient-dashboard.component';
 import { DoctorDashboardV2Component } from './doctor-dashboard/doctor-dashboard.component';
+import { UpdatePasswordModalComponent } from '../shared/components/update-password-modal/update-password-modal.component';
 import { Subscription } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 import { ActivatedRoute } from '@angular/router';
@@ -24,7 +25,8 @@ import { ActivatedRoute } from '@angular/router';
     DetailsEditorComponent,
     ExtractedDataModalComponent,
     PatientDashboardComponent,
-    DoctorDashboardV2Component
+    DoctorDashboardV2Component,
+    UpdatePasswordModalComponent
   ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
@@ -59,6 +61,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
   tableOpen = false;
   tableData: any = null;
 
+  // Password State
+  weakPasswordWarning = false;
+  passwordModalOpen = false;
+
   ngOnInit() {
     this.subs.add(
       this.route.queryParams.subscribe(params => {
@@ -67,6 +73,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
         }
       })
     );
+
+    if (history.state && history.state.weakPasswordWarning) {
+      this.weakPasswordWarning = true;
+    }
 
     this.subs.add(
       this.authService.user$.subscribe(user => {
@@ -126,6 +136,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
   openTable(data: any) {
     this.tableData = data;
     this.tableOpen = true;
+  }
+
+  openPasswordModal() {
+    this.passwordModalOpen = true;
+  }
+
+  onPasswordUpdated() {
+    this.weakPasswordWarning = false;
   }
 
   handleDetailsSaved(newPayload: any) {

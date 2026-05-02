@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, inject, Output, EventEmitter, NgZone, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { FirestoreService, Appointment, MedicalRecord } from '../../services/firestore.service';
+import { FirestoreService, Appointment, MedicalRecord, DoctorAvailability } from '../../services/firestore.service';
 import { AuthService } from '../../services/auth.service';
 import { Observable, Subscription, of } from 'rxjs';
 import { filter, switchMap, catchError } from 'rxjs/operators';
@@ -177,6 +177,48 @@ import { ParseSummaryPipe } from '../../shared/pipes/parse-summary.pipe';
           </div>
         </div>
       }
+      @if (showAvailabilityModal) {
+        <div class="modal-backdrop glass-heavy">
+          <div class="review-modal-card glass-vibrant" style="max-width: 500px; padding: 2rem;">
+            <div class="review-header" style="flex-direction: column; align-items: flex-start; gap: 1rem;">
+              <h3>Availability Settings</h3>
+              <p class="modal-sub">Define when patients can book appointments with you.</p>
+            </div>
+            <div class="modal-scroll-body">
+              <div class="edit-field-p full">
+                <label>Available Days</label>
+                <div class="days-selector">
+                  @for (day of daysOfWeek; track day) {
+                    <button class="day-chip" 
+                      [class.active]="doctorAvailability.availableDays.includes(day)"
+                      (click)="toggleDay(day)">
+                      {{ day }}
+                    </button>
+                  }
+                </div>
+              </div>
+              <div class="edit-grid-p">
+                <div class="edit-field-p">
+                  <label>Start Time</label>
+                  <input type="time" [(ngModel)]="doctorAvailability.startTime">
+                </div>
+                <div class="edit-field-p">
+                  <label>End Time</label>
+                  <input type="time" [(ngModel)]="doctorAvailability.endTime">
+                </div>
+              </div>
+              <div class="edit-field-p full">
+                <label>Maximum Tokens Per Day</label>
+                <input type="number" [(ngModel)]="doctorAvailability.maxTokens" min="1" max="100">
+              </div>
+              <div class="review-actions" style="margin-top: 1rem; width: 100%; justify-content: flex-end;">
+                <button class="btn-discard-p" (click)="showAvailabilityModal = false">Cancel</button>
+                <button class="btn-finalize-p" (click)="saveAvailability()">Save Settings</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
       <!-- ══ END MODALS ══ -->
 
       @if (!selectedPatient) {
@@ -192,7 +234,10 @@ import { ParseSummaryPipe } from '../../shared/pipes/parse-summary.pipe';
                 <span class="doc-designation">{{ doctorDesignation }}</span>
               </div>
             </div>
-            <button class="btn-edit-profile" (click)="openEditProfile()">✏️ Edit Profile</button>
+            <div class="doc-actions" style="display: flex; gap: 0.75rem;">
+              <button class="btn-edit-profile" (click)="showAvailabilityModal = true">📅 Availability</button>
+              <button class="btn-edit-profile" (click)="openEditProfile()">✏️ Edit Profile</button>
+            </div>
           </div>
 
           <!-- Top Overview Stats -->
@@ -221,8 +266,13 @@ import { ParseSummaryPipe } from '../../shared/pipes/parse-summary.pipe';
                 <button [class.active]="activeTab === 'completed'" (click)="activeTab = 'completed'">Completed</button>
               </div>
               
-              <div class="search-compact-wrapper">
-                <input type="search" class="search-input-p glass" placeholder="Search appointments..." [(ngModel)]="searchTermAppointments" />
+              <div class="filter-controls-row">
+                <div class="search-compact-wrapper" style="flex: 1;">
+                  <input type="search" class="search-input-p glass" placeholder="Search appointments..." [(ngModel)]="searchTermAppointments" />
+                </div>
+                <div class="date-filter-wrapper">
+                  <input type="date" class="date-input-p glass" [(ngModel)]="selectedDateFilter" />
+                </div>
               </div>
 
               <div class="appointments-scroll">
@@ -232,13 +282,21 @@ import { ParseSummaryPipe } from '../../shared/pipes/parse-summary.pipe';
                       <div class="appt-avatar">{{ appt.patientName[0] || 'P' }}</div>
                       <div class="appt-main">
                         <div class="appt-name-row">
-                          <span class="appt-patient-name">{{ appt.patientName }}</span>
-                          <span class="appt-time-chip">{{ appt.date | date:'h:mm a' }}</span>
+                          <div class="appt-name-group">
+                            <span class="token-badge">#{{ appt.tokenNumber || '?' }}</span>
+                            <span class="appt-patient-name">{{ appt.patientName }}</span>
+                          </div>
                         </div>
                         <span class="appt-type">General Consultation</span>
                       </div>
                       <div class="appt-actions">
-                        <button class="btn-appt-complete" (click)="$event.stopPropagation(); markAppointmentComplete(appt)" title="Mark as Complete">&#10003; Complete</button>
+                        <button class="btn-appt-complete" 
+                          (click)="$event.stopPropagation(); markAppointmentComplete(appt)" 
+                          [disabled]="isProcessing()" 
+                          title="Mark as Complete"
+                          [style.opacity]="isProcessing() ? '0.5' : '1'">
+                          &#10003; Complete
+                        </button>
                         <button class="btn-appt-view" (click)="viewPatientFromAppt(appt)" title="View Patient">View</button>
                       </div>
                     </div>
@@ -251,8 +309,10 @@ import { ParseSummaryPipe } from '../../shared/pipes/parse-summary.pipe';
                       <div class="appt-avatar done-av">{{ appt.patientName[0] || 'P' }}</div>
                       <div class="appt-main">
                         <div class="appt-name-row">
-                          <span class="appt-patient-name">{{ appt.patientName }}</span>
-                          <span class="appt-time-chip done-chip">{{ appt.date | date:'h:mm a' }}</span>
+                          <div class="appt-name-group">
+                            <span class="token-badge">#{{ appt.tokenNumber || '?' }}</span>
+                            <span class="appt-patient-name">{{ appt.patientName }}</span>
+                          </div>
                         </div>
                         <span class="badge-completed">Consulted</span>
                       </div>
@@ -492,6 +552,16 @@ import { ParseSummaryPipe } from '../../shared/pipes/parse-summary.pipe';
     .search-input-p { width: 100%; padding: 0.85rem 1.25rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.6); font-size: 0.9rem; font-weight: 600; color: #1e293b; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
     .search-input-p::placeholder { color: #94a3b8; }
     .search-input-p:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); background: white; }
+    
+    .filter-controls-row { display: flex; gap: 1rem; margin-bottom: 0.75rem; align-items: center; }
+    .date-input-p { padding: 0.85rem 1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.6); font-size: 0.9rem; font-weight: 600; color: #1e293b; background: rgba(255,255,255,0.65); }
+    .token-badge { background: #3b82f6; color: white; padding: 2px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; margin-right: 0.5rem; }
+    .appt-name-group { display: flex; align-items: center; }
+
+    .days-selector { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .day-chip { padding: 6px 12px; border-radius: 20px; border: 1px solid #e2e8f0; background: white; color: #64748b; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: all 0.2s; }
+    .day-chip:hover { border-color: #3b82f6; color: #3b82f6; }
+    .day-chip.active { background: #3b82f6; color: white; border-color: #3b82f6; }
 
     /* ── Stats ── */
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
@@ -763,6 +833,19 @@ export class DoctorDashboardV2Component implements OnInit, OnDestroy {
   consultedCount = 0;
   totalRequestedCount = 0;
 
+  // Availability Settings
+  doctorAvailability: DoctorAvailability = {
+    doctorId: '',
+    availableDays: [],
+    startTime: '09:00',
+    endTime: '17:00',
+    maxTokens: 20
+  };
+  showAvailabilityModal = false;
+  daysOfWeek = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+  selectedDateFilter = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+
   // Tabs
 
   // Aggregation & Editing
@@ -835,6 +918,46 @@ export class DoctorDashboardV2Component implements OnInit, OnDestroy {
         this.processAudioDirectly(blob);
       })
     );
+
+    this.loadDoctorAvailability();
+  }
+
+  async loadDoctorAvailability() {
+    const user = this.authService.currentUser;
+    if (user) {
+      const avail = await this.firestoreService.getDoctorAvailability(user.uid);
+      if (avail) {
+        // Clean up data: ensure only short forms from daysOfWeek are kept
+        avail.availableDays = avail.availableDays
+          .map(d => d.substring(0, 3))
+          .filter(d => this.daysOfWeek.includes(d));
+        // Remove duplicates
+        avail.availableDays = Array.from(new Set(avail.availableDays));
+        this.doctorAvailability = avail;
+      } else {
+        this.doctorAvailability.doctorId = user.uid;
+      }
+    }
+  }
+
+  async saveAvailability() {
+    try {
+      await this.firestoreService.updateDoctorAvailability(this.doctorAvailability);
+      this.showAvailabilityModal = false;
+      alert('Availability updated successfully!');
+    } catch (err) {
+      console.error('Failed to save availability', err);
+      alert('Failed to save availability.');
+    }
+  }
+
+  toggleDay(day: string) {
+    const index = this.doctorAvailability.availableDays.indexOf(day);
+    if (index > -1) {
+      this.doctorAvailability.availableDays.splice(index, 1);
+    } else {
+      this.doctorAvailability.availableDays.push(day);
+    }
   }
 
   ngOnDestroy() {
@@ -843,35 +966,44 @@ export class DoctorDashboardV2Component implements OnInit, OnDestroy {
   }
 
   get upcomingAppointments() {
-    return this.appointments.filter(a => a.status !== 'completed');
+    return this.appointments.filter(a => {
+      if (a.status === 'completed' || a.status === 'cancelled') return false;
+      const d = a.date instanceof Date ? a.date : new Date(a.date);
+      return d.toDateString() === new Date(this.selectedDateFilter).toDateString();
+    }).sort((a, b) => (a.tokenNumber || 0) - (b.tokenNumber || 0));
   }
 
   get completedAppointments() {
-    return this.appointments.filter(a => a.status === 'completed');
+    return this.appointments.filter(a => {
+      if (a.status !== 'completed') return false;
+      const d = a.date instanceof Date ? a.date : new Date(a.date);
+      return d.toDateString() === new Date(this.selectedDateFilter).toDateString();
+    });
   }
 
   calculateStats() {
-    const today = new Date().toDateString();
+    const todayStr = new Date().toDateString();
+    const currentDoctorId = this.authService.currentUser?.uid;
     
-    // 1. Consulted Today: Unique patients from Medical Records (Consultations) today
-    const uniquePatientsFromConsultations = new Set(
-      this.allMedicalRecords
-        .filter(record => {
-          const d = record.date instanceof Date ? record.date : new Date(record.date);
-          return d.toDateString() === today;
-        })
-        .map(record => record.patientId)
-    );
-
-    // 2. Pending Requests: Currently active appointments with 'pending' status
-    const todaysAppts = this.appointments.filter(a => {
-      const d = (a.date as any)?.seconds ? new Date((a.date as any).seconds * 1000) : new Date(a.date);
-      return d.toDateString() === today;
+    // 1. Consulted Today: Appointments with date == today and status == "completed"
+    const consultedToday = this.appointments.filter(a => {
+      const d = a.date instanceof Date ? a.date : new Date(a.date);
+      return a.status === 'completed' && 
+             a.doctorId === currentDoctorId && 
+             d.toDateString() === todayStr;
     });
 
-    this.pendingCount = todaysAppts.filter(a => a.status === 'pending').length;
-    this.consultedCount = uniquePatientsFromConsultations.size;
-    this.totalRequestedCount = this.appointments.filter(a => a.status === 'pending').length;
+    // 2. Pending Requests: Appointments with date == today and status == "waiting"
+    const pendingToday = this.appointments.filter(a => {
+      const d = a.date instanceof Date ? a.date : new Date(a.date);
+      return a.status === 'waiting' && 
+             a.doctorId === currentDoctorId && 
+             d.toDateString() === todayStr;
+    });
+
+    this.pendingCount = pendingToday.length;
+    this.consultedCount = consultedToday.length;
+    this.totalRequestedCount = pendingToday.length;
   }
 
   // Profile Edit
@@ -921,7 +1053,7 @@ export class DoctorDashboardV2Component implements OnInit, OnDestroy {
   }
 
   async markAppointmentComplete(appt: Appointment) {
-    if (!appt.id) return;
+    if (!appt.id || this.isProcessing()) return;
     try {
       this.isProcessing.set(true);
       // Create a default medical record for the history tab

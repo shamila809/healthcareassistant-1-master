@@ -302,3 +302,105 @@ Traceback (most recent call last):
     raise ValueError("GEMINI_API_KEY is missing from configuration.")
 ValueError: GEMINI_API_KEY is missing from configuration.
 ----------------------------------------
+
+[2026-04-01T11:39:36.141856] ERROR: cannot reshape tensor of 0 elements into shape [1, 0, 6, -1] because the unspecified dimension size -1 can be any value and is ambiguous
+Traceback (most recent call last):
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\api\views.py", line 77, in process_consultation
+    cleaned_text, summary = transcribe_audio(input_file=file_path)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\agents\transcription_agent.py", line 71, in transcribe_audio
+    result = model.transcribe(wav_file, task="translate")
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\whisper\transcribe.py", line 295, in transcribe
+    result: DecodingResult = decode_with_fallback(mel_segment)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\whisper\transcribe.py", line 201, in decode_with_fallback
+    decode_result = model.decode(segment, options)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\whisper\decoding.py", line 824, in decode
+    result = DecodingTask(model, options).run(mel)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\whisper\decoding.py", line 737, in run
+    tokens, sum_logprobs, no_speech_probs = self._main_loop(audio_features, tokens)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\whisper\decoding.py", line 687, in _main_loop
+    logits = self.inference.logits(tokens, audio_features)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\whisper\decoding.py", line 163, in logits
+    return self.model.decoder(tokens, audio_features, kv_cache=self.kv_cache)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\torch\nn\modules\module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\torch\nn\modules\module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\whisper\model.py", line 242, in forward
+    x = block(x, xa, mask=self.mask, kv_cache=kv_cache)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\torch\nn\modules\module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\torch\nn\modules\module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\whisper\model.py", line 167, in forward
+    x = x + self.attn(self.attn_ln(x), mask=mask, kv_cache=kv_cache)[0]
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\torch\nn\modules\module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\torch\nn\modules\module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\whisper\model.py", line 111, in forward
+    wv, qk = self.qkv_attention(q, k, v, mask)
+  File "C:\Users\ayshu\Documents\healthcareassistant-1-master\python\venv\lib\site-packages\whisper\model.py", line 119, in qkv_attention
+    q = q.view(*q.shape[:2], self.n_head, -1).permute(0, 2, 1, 3)
+RuntimeError: cannot reshape tensor of 0 elements into shape [1, 0, 6, -1] because the unspecified dimension size -1 can be any value and is ambiguous
+----------------------------------------
+
+[2026-05-02T21:53:41.438834] ERROR: Failed to load audio: ffmpeg version 8.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers
+  built with gcc 15.2.0 (Rev8, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-openal --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+  libavutil      60.  8.100 / 60.  8.100
+  libavcodec     62. 11.100 / 62. 11.100
+  libavformat    62.  3.100 / 62.  3.100
+  libavdevice    62.  1.100 / 62.  1.100
+  libavfilter    11.  4.100 / 11.  4.100
+  libswscale      9.  1.100 /  9.  1.100
+  libswresample   6.  1.100 /  6.  1.100
+[matroska,webm @ 0000028d1cd94300] 0x00 at pos 36 (0x24) invalid as first byte of an EBML number
+[in#0 @ 0000028d1cd94080] Error opening input: End of file
+Error opening input file C:\Users\Shamila.DESKTOP-4QGSP8S\OneDrive\Desktop\Project\MAIN\healthcareassistant-1-master\python\audio\consultation.webm.
+Error opening input files: End of file
+
+Traceback (most recent call last):
+  File "C:\Users\Shamila.DESKTOP-4QGSP8S\OneDrive\Desktop\Project\MAIN\healthcareassistant-1-master\python\venv\Lib\site-packages\whisper\audio.py", line 58, in load_audio
+    out = run(cmd, capture_output=True, check=True).stdout
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shamila.DESKTOP-4QGSP8S\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ffmpeg', '-nostdin', '-threads', '0', '-i', 'C:\\Users\\Shamila.DESKTOP-4QGSP8S\\OneDrive\\Desktop\\Project\\MAIN\\healthcareassistant-1-master\\python\\audio\\consultation.webm', '-f', 's16le', '-ac', '1', '-acodec', 'pcm_s16le', '-ar', '16000', '-']' returned non-zero exit status 3753488571.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Shamila.DESKTOP-4QGSP8S\OneDrive\Desktop\Project\MAIN\healthcareassistant-1-master\python\api\views.py", line 77, in process_consultation
+    cleaned_text, summary = transcribe_audio(input_file=file_path)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shamila.DESKTOP-4QGSP8S\OneDrive\Desktop\Project\MAIN\healthcareassistant-1-master\python\agents\transcription_agent.py", line 71, in transcribe_audio
+    result = model.transcribe(wav_file, task="translate")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shamila.DESKTOP-4QGSP8S\OneDrive\Desktop\Project\MAIN\healthcareassistant-1-master\python\venv\Lib\site-packages\whisper\transcribe.py", line 139, in transcribe
+    mel = log_mel_spectrogram(audio, model.dims.n_mels, padding=N_SAMPLES)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shamila.DESKTOP-4QGSP8S\OneDrive\Desktop\Project\MAIN\healthcareassistant-1-master\python\venv\Lib\site-packages\whisper\audio.py", line 140, in log_mel_spectrogram
+    audio = load_audio(audio)
+            ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shamila.DESKTOP-4QGSP8S\OneDrive\Desktop\Project\MAIN\healthcareassistant-1-master\python\venv\Lib\site-packages\whisper\audio.py", line 60, in load_audio
+    raise RuntimeError(f"Failed to load audio: {e.stderr.decode()}") from e
+RuntimeError: Failed to load audio: ffmpeg version 8.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers
+  built with gcc 15.2.0 (Rev8, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-openal --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+  libavutil      60.  8.100 / 60.  8.100
+  libavcodec     62. 11.100 / 62. 11.100
+  libavformat    62.  3.100 / 62.  3.100
+  libavdevice    62.  1.100 / 62.  1.100
+  libavfilter    11.  4.100 / 11.  4.100
+  libswscale      9.  1.100 /  9.  1.100
+  libswresample   6.  1.100 /  6.  1.100
+[matroska,webm @ 0000028d1cd94300] 0x00 at pos 36 (0x24) invalid as first byte of an EBML number
+[in#0 @ 0000028d1cd94080] Error opening input: End of file
+Error opening input file C:\Users\Shamila.DESKTOP-4QGSP8S\OneDrive\Desktop\Project\MAIN\healthcareassistant-1-master\python\audio\consultation.webm.
+Error opening input files: End of file
+
+----------------------------------------

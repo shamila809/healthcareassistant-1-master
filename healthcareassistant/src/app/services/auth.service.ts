@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { Auth, authState, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, User, updateProfile } from '@angular/fire/auth';
+import { Auth, authState, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, User, updateProfile, updatePassword } from '@angular/fire/auth';
 import { Firestore, doc, setDoc, getDoc } from '@angular/fire/firestore';
 import { BehaviorSubject, Observable, from } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
@@ -43,19 +43,30 @@ export class AuthService {
   }
 
   async register(email: string, pass: string, profileData?: Partial<UserProfile>) {
+    console.log("Firebase Auth: Starting createUserWithEmailAndPassword...");
     const credentials = await createUserWithEmailAndPassword(this.auth, email, pass);
+    console.log("Firebase Auth: Success! User UID:", credentials.user.uid);
+    console.log("Firestore: Creating user profile...");
     await this.createUserProfile(credentials.user.uid, email, profileData);
+    console.log("Firestore: Profile created successfully.");
     return credentials;
   }
 
   private async createUserProfile(uid: string, email: string, profileData?: Partial<UserProfile>) {
     const userRef = doc(this.firestore, `users/${uid}`);
-    await setDoc(userRef, {
-      uid,
-      email,
-      role: 'patient',
-      ...profileData
-    });
+    console.log("Firestore: Setting document users/" + uid);
+    try {
+      await setDoc(userRef, {
+        uid,
+        email,
+        role: 'patient',
+        isNewUser: true,
+        ...profileData
+      });
+    } catch (err) {
+      console.error("Firestore: setDoc FAILED:", err);
+      throw err;
+    }
   }
 
   async getUserRole(uid: string): Promise<'doctor' | 'patient'> {
@@ -76,5 +87,12 @@ export class AuthService {
       return updateProfile(this.auth.currentUser, profileData);
     }
     throw new Error('No valid user logged in to update profile.');
+  }
+
+  async updateUserPassword(newPassword: string) {
+    if (this.auth.currentUser) {
+      return updatePassword(this.auth.currentUser, newPassword);
+    }
+    throw new Error('No valid user logged in to update password.');
   }
 }

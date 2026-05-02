@@ -12,14 +12,14 @@ from agents.summary_agent import SummaryAgent
 
 
 # Load model once at startup to avoid re-downloads and overhead
-print("🔄 Loading Whisper model ('tiny')...")
+print("Loading Whisper model ('tiny')...")
 try:
     # Use explicit download_root to avoid HOME mismatch issues
     DOWNLOAD_ROOT = os.path.join(os.path.expanduser("~"), ".cache", "whisper")
     WHISPER_MODEL = whisper.load_model("tiny", download_root=DOWNLOAD_ROOT)
-    print("✅ Whisper model loaded successfully.")
+    print("Whisper model loaded successfully.")
 except Exception as e:
-    print(f"⚠️ Initial Whisper load failed: {e}. Will retry in transcribe_audio.")
+    print(f"Initial Whisper load failed: {e}. Will retry in transcribe_audio.")
     WHISPER_MODEL = None
 
 def transcribe_audio(input_file="audio/cleaned.wav", model_size="tiny"):
@@ -36,7 +36,7 @@ def transcribe_audio(input_file="audio/cleaned.wav", model_size="tiny"):
     if not os.path.exists(input_file):
         raise FileNotFoundError(f"Audio file not found: {input_file}")
 
-    print(f"🔄 Audio file size: {os.path.getsize(input_file)} bytes")
+    print(f"Audio file size: {os.path.getsize(input_file)} bytes")
     
     # Pre-process: Convert to WAV if not already WAV (requires ffmpeg)
     base, ext = os.path.splitext(input_file)
@@ -44,7 +44,7 @@ def transcribe_audio(input_file="audio/cleaned.wav", model_size="tiny"):
     temp_wav = False
     
     if ext.lower() != ".wav":
-        print(f"🔄 Converting {ext} to .wav for better compatibility...")
+        print(f"Converting {ext} to .wav for better compatibility...")
         wav_file = base + "_converted.wav"
         import subprocess
         try:
@@ -54,19 +54,19 @@ def transcribe_audio(input_file="audio/cleaned.wav", model_size="tiny"):
                 "-ar", "16000", "-ac", "1", wav_file
             ], check=True, capture_output=True)
             temp_wav = True
-            print(f"✅ Conversion successful: {wav_file}")
+            print(f"Conversion successful: {wav_file}")
         except Exception as e:
-            print(f"⚠️ Conversion failed: {e}. Attempting direct processing...")
+            print(f"Conversion failed: {e}. Attempting direct processing...")
             wav_file = input_file
 
     global WHISPER_MODEL
     if WHISPER_MODEL is None:
-        print(f"🔄 Loading Whisper model ('{model_size}')...")
+        print(f"Loading Whisper model ('{model_size}')...")
         WHISPER_MODEL = whisper.load_model(model_size)
     
     model = WHISPER_MODEL
     
-    print(f"🎧 Transcribing '{wav_file}' to English...")
+    print(f"Transcribing '{wav_file}' to English...")
     # task="translate" ensures the output is in English regardless of input language
     result = model.transcribe(wav_file, task="translate")
     
@@ -79,8 +79,8 @@ def transcribe_audio(input_file="audio/cleaned.wav", model_size="tiny"):
     
     transcribed_text = result["text"].strip()
     
-    print("✅ Transcription complete:")
-    print(f"📝 Raw Whisper: \"{transcribed_text}\"")
+    print("Transcription complete:")
+    print(f"Raw Whisper: \"{transcribed_text}\"")
 
     # -------------------------------------------------------
     # Post-Processing Integration
@@ -100,8 +100,8 @@ def transcribe_audio(input_file="audio/cleaned.wav", model_size="tiny"):
     
     final_cleaned_text = pipeline.process(transcribed_text, detected_language=detected_lang)
     
-    print("\n✨ Cleaned & Corrected Text:")
-    print(f"👉 \"{final_cleaned_text}\"")
+    print("\nCleaned & Corrected Text:")
+    print(f"-> \"{final_cleaned_text}\"")
     
     # -------------------------------------------------------
     # Summary Generation Integration
@@ -115,7 +115,7 @@ def transcribe_audio(input_file="audio/cleaned.wav", model_size="tiny"):
     except Exception as e:
         error_msg = str(e)
         if "quota" in error_msg.lower() or "429" in error_msg:
-            print("⚠️ Gemini Quota Exceeded. Summary will be skipped.")
+            print("Gemini Quota Exceeded. Summary will be skipped.")
             summary = "Summary unavailable due to AI service rate limits. Please try again later."
         else:
             print(f"Warning: Could not generate summary: {e}")

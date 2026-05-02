@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, NgZone, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
-import { FirestoreService, Appointment, MedicalRecord, Reminder, MedicineLog } from '../../services/firestore.service';
+import { FirestoreService, Appointment, MedicalRecord, Reminder, MedicineLog, DoctorAvailability } from '../../services/firestore.service';
 import { AuthService } from '../../services/auth.service';
 import { DataStateService } from '../../services/data-state.service';
 import { ReminderService } from '../../services/reminder.service';
@@ -34,6 +34,13 @@ import { filter, switchMap, catchError, map, tap, take } from 'rxjs/operators';
   ],
   template: `
     <div class="patient-dashboard-premium">
+      <!-- Welcome Banner -->
+      @if (welcomeMessage()) {
+        <div class="welcome-banner glass">
+          {{ welcomeMessage() }}
+        </div>
+      }
+
       <!-- Top Row: Profile & Quick Stats -->
       <div class="top-row">
         <section class="profile-card-compact glass">
@@ -78,28 +85,37 @@ import { filter, switchMap, catchError, map, tap, take } from 'rxjs/operators';
             </div>
 
 
-            <div class="reminders-list" [@listAnimation]="(todaysReminders$ | async)?.length">
-              @for (rem of (todaysReminders$ | async); track rem.id) {
-                <div class="reminder-item" @shrinkOut>
-                  <div class="rem-time">
-                    <span class="alarm-icon">⏰</span>
-                    <strong>{{ formatTime(rem.time) }}</strong>
+            @if (todaysRemindersState$ | async; as rState) {
+              <div class="reminders-list" [@listAnimation]="rState.activeReminders.length">
+                @if (rState.totalCount === 0) {
+                  <div class="empty-reminders">
+                    <div class="welcome-icon" style="font-size: 2.5rem; margin-bottom: 0.75rem;">👋</div>
+                    <p>Welcome! Your medication schedule will be available after your doctor adds a prescription.</p>
                   </div>
-                  <div class="rem-info">
-                    <span class="rem-med">{{ rem.medicine }}</span>
-                    <span class="rem-dose">{{ rem.dosage }}</span>
+                } @else if (rState.activeReminders.length === 0) {
+                  <div class="empty-reminders success-state">
+                    <div class="success-icon">🎉</div>
+                    <p>Great job! You have completed all the medications today.</p>
                   </div>
-                  <button class="btn-taken" (click)="markAsTaken(rem)">
-                    Mark as Taken
-                  </button>
-                </div>
-              } @empty {
-                <div class="empty-reminders success-state">
-                  <div class="success-icon">🎉</div>
-                  <p>All medications for today have been taken. Great job!</p>
-                </div>
-              }
-            </div>
+                } @else {
+                  @for (rem of rState.activeReminders; track rem.id) {
+                    <div class="reminder-item" @shrinkOut>
+                      <div class="rem-time">
+                        <span class="alarm-icon">⏰</span>
+                        <strong>{{ formatTime(rem.time) }}</strong>
+                      </div>
+                      <div class="rem-info">
+                        <span class="rem-med">{{ rem.medicine }}</span>
+                        <span class="rem-dose">{{ rem.dosage }}</span>
+                      </div>
+                      <button class="btn-taken" (click)="markAsTaken(rem)">
+                        Mark as Taken
+                      </button>
+                    </div>
+                  }
+                }
+              </div>
+            }
 
             <div class="adherence-tracker" style="margin-top: 2rem;">
                <label>Medication Insight</label>
@@ -129,13 +145,20 @@ import { filter, switchMap, catchError, map, tap, take } from 'rxjs/operators';
             </div>
             <div class="appointments-stack">
               @for (appt of (appointments$ | async); track appt.id) {
-                <div class="appt-item-p glass" [class.pending]="appt.status === 'pending'">
+                <div class="appt-item-p glass" [class.waiting]="appt.status === 'waiting'">
                   <div class="appt-p-icon">👨‍⚕️</div>
                   <div class="appt-p-info">
                     <strong>Dr. {{ appt.doctorName }}</strong>
-                    <span>{{ appt.date | date:'MMM d • h:mm a' }}</span>
+                    <div class="appt-sub-info">
+                      <span>{{ appt.date | date:'MMM d' }} • <strong>#{{ appt.tokenNumber || '?' }}</strong></span>
+                    </div>
                   </div>
-                  <span class="status-badge" [class]="appt.status">{{ appt.status }}</span>
+                  <div class="appt-actions-inline">
+                    <span class="status-badge" [class]="appt.status">{{ appt.status }}</span>
+                    @if (appt.status === 'waiting') {
+                      <button class="btn-cancel-appt" (click)="cancelAppointment(appt.id!)">❌</button>
+                    }
+                  </div>
                 </div>
               } @empty {
                 <div class="empty-compact-p">No upcoming appointments.</div>
@@ -148,13 +171,25 @@ import { filter, switchMap, catchError, map, tap, take } from 'rxjs/operators';
                 <h3>Find Doctors</h3>
             </div>
             <div class="doctors-compact-grid">
-              @for (doctor of (doctors$ | async); track doctor.uid) {
+              @for (doctor of doctorsWithAvailability(); track doctor.uid) {
                 <div class="doc-card-mini glass">
                    <div class="doc-m-info">
                      <strong>Dr. {{ doctor.fullName || doctor.email?.split('@')?.[0] }}</strong>
-                     <span class="spec">General Health</span>
+                     <div class="availability-info" style="margin-top: 4px;">
+                        @if (doctor.availability) {
+                          <span class="days-text">{{ formatDays(doctor.availability.availableDays) }}</span>
+                          <span class="time-text">{{ formatTimeRange(doctor.availability.startTime, doctor.availability.endTime) }}</span>
+                        } @else {
+                          <span class="unavailable">Availability not set</span>
+                        }
+                     </div>
                    </div>
-                   <button class="btn-book-premium" (click)="bookAppointment(doctor)">Book</button>
+                   <div class="booking-controls" style="display: flex; gap: 0.5rem; align-items: center;">
+                      @if (doctor.availability) {
+                        <input type="date" #bookDate [min]="getMinDate()" class="date-picker-mini">
+                        <button class="btn-book-premium" (click)="bookAppointment(doctor, bookDate.value)">Book</button>
+                      }
+                   </div>
                 </div>
               }
             </div>
@@ -166,6 +201,8 @@ import { filter, switchMap, catchError, map, tap, take } from 'rxjs/operators';
   styles: [`
     .patient-dashboard-premium { display: flex; flex-direction: column; gap: 1.5rem; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
     
+    .welcome-banner { padding: 1.25rem 1.5rem; border-radius: 1rem; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1)); border: 1px solid rgba(59, 130, 246, 0.2); color: var(--text-main); font-weight: 700; font-size: 1.05rem; }
+
     .top-row { display: grid; grid-template-columns: 1fr; }
     .profile-card-compact { padding: 1.5rem 2rem; border-radius: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem; border: 1px solid rgba(255,255,255,0.4); }
     
@@ -213,12 +250,18 @@ import { filter, switchMap, catchError, map, tap, take } from 'rxjs/operators';
 
     .section-divider { height: 1px; background: #f1f5f9; margin: 0.5rem 0; }
 
-    .empty-reminders.success-state {
+    .empty-reminders {
       text-align: center;
       padding: 2.5rem 1.5rem;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 1.25rem;
+      p { font-size: 0.95rem; font-weight: 500; color: #64748b; margin: 0; }
+    }
+
+    .empty-reminders.success-state {
       background: #f0fdf4;
       border: 2px dashed #86efac;
-      border-radius: 1.25rem;
       animation: fadeIn 0.5s ease-out;
 
       .success-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
@@ -297,8 +340,20 @@ import { filter, switchMap, catchError, map, tap, take } from 'rxjs/operators';
     .appt-p-info span { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
     
     .status-badge { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; }
-    .status-badge.pending { background: rgba(245, 158, 11, 0.1); color: #b45309; }
+    .status-badge.waiting { background: rgba(245, 158, 11, 0.1); color: #b45309; }
     .status-badge.completed { background: rgba(16, 185, 129, 0.1); color: #065f46; }
+    .status-badge.cancelled { background: rgba(100, 116, 139, 0.1); color: #64748b; }
+
+    .appt-actions-inline { display: flex; align-items: center; gap: 0.5rem; }
+    .btn-cancel-appt { background: none; border: none; cursor: pointer; padding: 4px; border-radius: 4px; transition: background 0.2s; font-size: 0.8rem; }
+    .btn-cancel-appt:hover { background: rgba(239, 68, 68, 0.1); }
+
+    .availability-info { display: flex; flex-direction: column; }
+    .days-text { font-size: 0.75rem; font-weight: 700; color: #3b82f6; }
+    .time-text { font-size: 0.7rem; color: #64748b; font-weight: 600; }
+    .unavailable { font-size: 0.7rem; color: #94a3b8; font-style: italic; }
+
+    .date-picker-mini { padding: 4px 8px; border-radius: 6px; border: 1px solid #e2e8f0; font-size: 0.75rem; font-weight: 600; background: white; }
 
     .doctors-compact-grid { display: flex; flex-direction: column; gap: 0.75rem; }
     .doc-card-mini { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border-radius: 1.25rem; border: 1px solid rgba(255,255,255,0.2); }
@@ -324,9 +379,12 @@ export class PatientDashboardComponent implements OnInit {
 
   medicalHistory$ = this.dataState.history$;
   appointments$ = this.dataState.appointments$;
-  todaysReminders$!: Observable<Reminder[]>;
+  todaysRemindersState$!: Observable<{ totalCount: number, activeReminders: Reminder[] }>;
   doctors$!: Observable<any[]>;
+  doctorAvailabilities$!: Observable<DoctorAvailability[]>;
+  doctorsWithAvailability = signal<any[]>([]);
   userProfile: any = null;
+  welcomeMessage = signal<string>('');
 
   testNotification() {
     this.reminderEngine.simulateNotification();
@@ -352,12 +410,41 @@ export class PatientDashboardComponent implements OnInit {
       })
     );
 
+    this.doctorAvailabilities$ = user$.pipe(
+      switchMap(() => this.firestoreService.getAllDoctorAvailabilities()),
+      catchError(err => {
+        console.error('Error in availability stream', err);
+        return of([]);
+      })
+    );
+
+    combineLatest([this.doctors$, this.doctorAvailabilities$]).subscribe(([docs, avails]) => {
+      this.ngZone.run(() => {
+        const enriched = docs.map(d => ({
+          ...d,
+          availability: avails.find(a => a.doctorId === d.uid)
+        }));
+        this.doctorsWithAvailability.set(enriched);
+      });
+    });
+
     // Fetch profile reactively
     user$.pipe(
-      switchMap(user => from(this.firestoreService.getUserProfile(user!.uid))),
-      tap(profile => {
+      switchMap(user => from(this.firestoreService.getUserProfile(user!.uid)).pipe(
+        map(profile => ({ profile, uid: user!.uid }))
+      )),
+      tap(({ profile, uid }) => {
         this.ngZone.run(() => {
           this.userProfile = profile;
+          if (profile) {
+            const firstName = profile.fullName ? profile.fullName.split(' ')[0] : 'User';
+            if (profile.isNewUser) {
+              this.welcomeMessage.set(`👋 Welcome, ${firstName}! Your account has been successfully created.`);
+              this.firestoreService.updateUserProfile(uid, { isNewUser: false }).catch(err => console.error(err));
+            } else {
+              this.welcomeMessage.set(`👋 Welcome back, ${firstName}!`);
+            }
+          }
         });
       }),
       catchError(err => {
@@ -367,18 +454,21 @@ export class PatientDashboardComponent implements OnInit {
     ).subscribe();
 
     // Reminders Logic
-    this.todaysReminders$ = user$.pipe(
+    this.todaysRemindersState$ = user$.pipe(
       switchMap(user => {
         const today = new Date().toISOString().split('T')[0];
         return this.firestoreService.getPatientReminders(user!.uid, today);
       }),
-      map(reminders => reminders.filter((r: Reminder) => !r.taken)),
-      tap(reminders => {
-        this.reminderEngine.setReminders(reminders);
+      map((reminders: Reminder[]) => ({
+        totalCount: reminders.length,
+        activeReminders: reminders.filter(r => !r.taken)
+      })),
+      tap(state => {
+        this.reminderEngine.setReminders(state.activeReminders);
       }),
       catchError(err => {
         console.error('Error in reminders stream', err);
-        return of([]);
+        return of({ totalCount: 0, activeReminders: [] });
       })
     );
 
@@ -451,7 +541,27 @@ export class PatientDashboardComponent implements OnInit {
     return `${hour12}:${m} ${ampm}`;
   }
 
-  async bookAppointment(doctor: any) {
+  async bookAppointment(doctor: any, dateStr: string) {
+    if (!dateStr) {
+      alert('Please select a date.');
+      return;
+    }
+
+    // Parse date parts to avoid timezone shifts
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const selectedDate = new Date(y, m - 1, d);
+    const dayName = selectedDate.toLocaleDateString('en-US', { weekday: 'short' });
+    
+    // Check if the doctor is available on this day
+    const isAvailable = doctor.availability?.availableDays?.some((day: string) => 
+      day.toLowerCase().startsWith(dayName.toLowerCase())
+    );
+
+    if (!isAvailable) {
+      alert(`Doctor is not available on ${dayName}. Available days: ${this.formatDays(doctor.availability.availableDays)}`);
+      return;
+    }
+
     const user = this.authService.currentUser;
     if (!user) return;
 
@@ -460,16 +570,49 @@ export class PatientDashboardComponent implements OnInit {
       patientName: this.userProfile?.fullName || user.email?.split('@')[0] || 'Patient',
       doctorId: doctor.uid,
       doctorName: doctor.fullName || doctor.email?.split('@')[0] || 'Doctor',
-      date: new Date(Date.now() + 86400000), // Tomorrow
-      status: 'pending'
+      date: selectedDate,
+      status: 'waiting'
     };
 
     try {
       await this.firestoreService.addAppointment(appointment);
       alert('Appointment booked successfully!');
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error booking appointment', error);
-      alert('Failed to book appointment.');
+      alert('Failed to book appointment: ' + (error.message || 'Unknown error'));
     }
+  }
+
+  async cancelAppointment(id: string) {
+    if (confirm('Are you sure you want to cancel this appointment?')) {
+      try {
+        await this.firestoreService.updateAppointmentStatus(id, 'cancelled');
+      } catch (err) {
+        console.error('Failed to cancel', err);
+      }
+    }
+  }
+
+  formatDays(days: string[]): string {
+    if (!days) return 'No days set';
+    // Remove duplicates and only show short forms
+    const uniqueShortDays = Array.from(new Set(days.map(d => d.substring(0, 3))));
+    return uniqueShortDays.join(', ');
+  }
+
+  formatTimeRange(start: string, end: string): string {
+    return `${this.formatTimeHHMM(start)} – ${this.formatTimeHHMM(end)}`;
+  }
+
+  formatTimeHHMM(timeSelected: string): string {
+    const [h, m] = timeSelected.split(':');
+    const hInt = parseInt(h);
+    const ampm = hInt >= 12 ? 'PM' : 'AM';
+    const h12 = hInt % 12 || 12;
+    return `${h12}:${m} ${ampm}`;
+  }
+
+  getMinDate(): string {
+    return new Date().toISOString().split('T')[0];
   }
 }

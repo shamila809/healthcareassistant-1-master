@@ -16,12 +16,14 @@ import re
 def clean_text_for_speech(text):
     if not text:
         return ""
-    # Remove markdown bold and italic
-    text = re.sub(r'(\*\*|__)','', text)
+    # Remove all HTML tags completely (e.g., <p class="...">)
+    text = re.sub(r'<[^>]+>', ' ', text)
+    # Remove markdown bold, italic, and asterisks
+    text = re.sub(r'(\*\*|__|\*|_)', ' ', text)
     # Remove bullet points and replace with period for natural pause
     text = re.sub(r'^\s*[-*]\s+', '. ', text, flags=re.MULTILINE)
-    # Remove special symbols but keep alphanumeric, spaces, periods, and commas
-    text = re.sub(r'[^\w\s.,]', ' ', text)
+    # Remove special symbols but keep letters, numbers, spaces, periods, commas, and apostrophes
+    text = re.sub(r'[^a-zA-Z0-9\s.,\']', ' ', text)
     # Normalize whitespace
     text = re.sub(r'\s+', ' ', text).strip()
     return text

@@ -67,10 +67,17 @@ export class RecordingService {
 
     stopRecording() {
         if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') {
-            this.mediaRecorder.stop();
-            clearInterval(this.recordingInterval);
-            this.stateSubject.next({ isRecording: false, isProcessing: true, duration: 0 });
+            try {
+                this.mediaRecorder.stop();
+            } catch(e) {
+                console.error("Error stopping media recorder", e);
+            }
         }
+        if (this.recordingInterval) {
+            clearInterval(this.recordingInterval);
+            this.recordingInterval = null;
+        }
+        this.stateSubject.next({ isRecording: false, isProcessing: true, duration: 0 });
     }
 
     resetState() {

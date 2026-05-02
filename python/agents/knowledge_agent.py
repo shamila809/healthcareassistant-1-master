@@ -24,11 +24,11 @@ class KnowledgeAgent:
                 for col in self.df.columns:
                     if self.df[col].dtype == 'object':
                         self.df[col] = self.df[col].str.strip()
-                print(f"✅ Loaded {len(self.df)} cases from {self.csv_path}")
+                print(f"Loaded {len(self.df)} cases from {self.csv_path}")
             else:
-                print(f"⚠️ Warning: Dataset not found at {self.csv_path}")
+                print(f"Warning: Dataset not found at {self.csv_path}")
         except Exception as e:
-            print(f"❌ Error loading dataset: {e}")
+            print(f"Error loading dataset: {e}")
 
     def query_knowledge(self, symptoms):
         """Searches for matches based on symptoms."""
@@ -69,7 +69,7 @@ class KnowledgeAgent:
             self.load_data()
             return True
         except Exception as e:
-            print(f"❌ Error updating knowledge base: {e}")
+            print(f"Error updating knowledge base: {e}")
             return False
 
 if __name__ == "__main__":

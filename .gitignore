@@ -61,3 +61,7 @@ healthcareassistant/.vscode
 healthcareassistant/.angular
 healthcareassistant/.env
 healthcareassistant/.editorconfig
+
+# Global ignores
+.env
+venv/

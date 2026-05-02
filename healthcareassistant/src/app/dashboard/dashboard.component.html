@@ -1,4 +1,11 @@
 <!-- Dashboard Content -->
+@if (weakPasswordWarning) {
+<div class="weak-password-banner">
+  Your password is weak. Please update for better security.
+  <button class="update-btn" (click)="openPasswordModal()">Update Password</button>
+</div>
+}
+
 <div class="dashboard-viewport">
   @if (userRole() === 'doctor') {
   <app-doctor-dashboard-v2 (consultationResult)="openConsultationResults($event)"></app-doctor-dashboard-v2>
@@ -23,3 +30,7 @@
 <app-details-editor [isOpen]="editorOpen" [initialData]="editingItem" [consultationId]="editingItem?.id"
   (close)="editorOpen = false" (saved)="handleDetailsSaved($event)">
 </app-details-editor>
+
+<app-update-password-modal [isOpen]="passwordModalOpen" (close)="passwordModalOpen = false"
+  (passwordUpdated)="onPasswordUpdated()">
+</app-update-password-modal>

@@ -10,8 +10,18 @@ export interface Appointment {
     doctorId: string;
     doctorName: string;
     date: Date;
-    status: 'pending' | 'completed' | 'cancelled';
+    tokenNumber?: number;
+    status: 'waiting' | 'completed' | 'cancelled';
     notes?: string;
+    createdAt?: Date | Timestamp;
+}
+
+export interface DoctorAvailability {
+    doctorId: string;
+    availableDays: string[]; // ['Mon', 'Tue', ...]
+    startTime: string; // '09:00'
+    endTime: string; // '13:00'
+    maxTokens: number;
 }
 
 export interface Medicine {
@@ -67,8 +77,39 @@ export class FirestoreService {
     // Appointments
     async addAppointment(appointment: Appointment) {
         const appointmentsRef = collection(this.firestore, 'appointments');
+        
+        // 1. Get current count for this doctor and date (filtered in-memory to avoid index index requirement)
+        const dateStr = appointment.date instanceof Date ? appointment.date.toDateString() : new Date(appointment.date).toDateString();
+        const q = query(
+            appointmentsRef, 
+            where('doctorId', '==', appointment.doctorId)
+        );
+        
+        const querySnapshot = await getDocs(q);
+        const activeTodayDocs = querySnapshot.docs.filter(doc => {
+            const data = doc.data();
+            const d = data['date'];
+            const status = data['status'];
+            
+            // Only count if it's the same day and not cancelled
+            if (status === 'cancelled') return false;
+            
+            const dateVal = d instanceof Timestamp ? d.toDate() : new Date(d);
+            return dateVal.toDateString() === dateStr;
+        });
+
+        // 2. Check doctor's maxTokens limit
+        const avail = await this.getDoctorAvailability(appointment.doctorId);
+        if (avail && activeTodayDocs.length >= avail.maxTokens) {
+            throw new Error('No slots available for selected date');
+        }
+
+        const tokenNumber = activeTodayDocs.length + 1;
+
         return addDoc(appointmentsRef, {
             ...appointment,
+            tokenNumber,
+            createdAt: Timestamp.now(),
             date: appointment.date instanceof Date ? Timestamp.fromDate(appointment.date) : appointment.date
         });
     }
@@ -195,7 +236,7 @@ export class FirestoreService {
         );
     }
 
-    async updateAppointmentStatus(id: string, status: 'pending' | 'completed' | 'cancelled') {
+    async updateAppointmentStatus(id: string, status: 'waiting' | 'completed' | 'cancelled') {
         const apptRef = doc(this.firestore, `appointments/${id}`);
         await setDoc(apptRef, { status }, { merge: true });
     }
@@ -210,6 +251,21 @@ export class FirestoreService {
     async updateUserProfile(uid: string, data: any): Promise<void> {
         const userRef = doc(this.firestore, `users/${uid}`);
         await setDoc(userRef, data, { merge: true });
+    }
+
+    async getDoctorAvailability(doctorId: string): Promise<DoctorAvailability | null> {
+        const snap = await getDocs(query(collection(this.firestore, 'doctor_availability'), where('doctorId', '==', doctorId)));
+        return snap.docs[0]?.data() as DoctorAvailability || null;
+    }
+
+    getAllDoctorAvailabilities(): Observable<DoctorAvailability[]> {
+        const ref = collection(this.firestore, 'doctor_availability');
+        return collectionData(ref) as Observable<DoctorAvailability[]>;
+    }
+
+    async updateDoctorAvailability(availability: DoctorAvailability): Promise<void> {
+        const availRef = doc(this.firestore, `doctor_availability/${availability.doctorId}`);
+        await setDoc(availRef, availability, { merge: true });
     }
 
     // Reminders

@@ -19,7 +19,7 @@ export class RegisterComponent {
   registerForm = this.fb.group({
     fullName: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, Validators.minLength(6)]],
+    password: ['', [Validators.required, Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{6,12}$/)]],
     confirmPassword: ['', Validators.required],
     age: [null as number | null, [Validators.required, Validators.min(0)]],
     gender: ['', Validators.required],
@@ -41,14 +41,18 @@ export class RegisterComponent {
   async onSubmit() {
     if (this.registerForm.invalid) return;
 
+    console.log("Registration process started...");
     this.loading = true;
     this.errorMessage = '';
 
     try {
       const { email, password, confirmPassword, ...profileData } = this.registerForm.getRawValue();
+      console.log("Calling authService.register with email:", email);
       await this.authService.register(email!, password!, profileData);
+      console.log("Registration successful! Navigating to dashboard...");
       this.router.navigate(['/dashboard']);
     } catch (error: any) {
+      console.error("Registration FAILED:", error);
       this.errorMessage = error.message || 'Registration failed. Please try again.';
     } finally {
       this.loading = false;
